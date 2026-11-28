@@ -252,7 +252,13 @@
   "/s": [
     "tgui:NaniteChamberControl"
   ],
+  "/tg/": [
+    "tgui:BubberChangelog"
+  ],
   "/tg/station 13": [
+    "tgui:BubberChangelog"
+  ],
+  "/tg/station → Bubberstation → SPLURT → SPLURT-zh → TianGuan": [
     "tgui:BubberChangelog"
   ],
   "0 (fixed value)": [
@@ -4933,7 +4939,8 @@
     "tgui:fragile_customization"
   ],
   "Bubber": [
-    "dm:labels"
+    "dm:labels",
+    "tgui:BubberChangelog"
   ],
   "Bubbledragon Plushie": [
     "dm:labels"
@@ -8375,6 +8382,9 @@
   ],
   "Creature Plushie": [
     "dm:labels"
+  ],
+  "Credits and licenses": [
+    "tgui:BubberChangelog"
   ],
   "Credits in account": [
     "tgui:NtosNifsoftCatalog"
@@ -22523,6 +22533,9 @@
   "No cell is installed.": [
     "tgui:MechBayPowerConsole"
   ],
+  "No changelog is bundled for this source.": [
+    "tgui:BubberChangelog"
+  ],
   "No chaplain present for this fight. No Holy Matches!": [
     "tgui:SparringContract"
   ],
@@ -29585,6 +29598,9 @@
   "SPIN! SPIN!": [
     "tgui:SlotMachine"
   ],
+  "SPLURT": [
+    "tgui:BubberChangelog"
+  ],
   "SQUARE RAND:": [
     "tgui:Tutorial"
   ],
@@ -35743,6 +35759,9 @@
   "These achievements are present in the database but are missing definitions in code. Most likely these were removed and can be cleaned up safely. If you're sharing the same database on multiple servers it's possible these come from a server with later version of the code than this one.": [
     "tgui:AchievementsAdminPanel"
   ],
+  "These archives ship with this TianGuan version.": [
+    "tgui:BubberChangelog"
+  ],
   "These are targets you have extracted a GoldenEye keycard from. They cannot be extracted again.": [
     "tgui:AntagInfoAssaultops"
   ],
@@ -37784,6 +37803,12 @@
   ],
   "Upstart's Noble Getup (Skirt)": [
     "dm:labels"
+  ],
+  "Upstream changelogs": [
+    "tgui:Changelog"
+  ],
+  "Upstream relationship": [
+    "tgui:BubberChangelog"
   ],
   "Upwards": [
     "dm:labels"

@@ -52,6 +52,17 @@
 	TEST_ASSERT_NULL(changelog.get_compiled_changelog_item("tianguan", "../../config/admins"), "Served an unlisted TianGuan month")
 	TEST_ASSERT_NULL(changelog.get_compiled_changelog_item("../../config", "2026-11"), "Served a month for an unknown archive")
 
+	var/list/upstream_dates = static_data["upstream_dates"]
+	var/list/archive_dirs = list("tg" = "archive", "bubber" = "bubber_archive", "splurt" = "splurt_archive")
+	for(var/source in archive_dirs)
+		var/list/months = upstream_dates[source]
+		TEST_ASSERT(islist(months), "Missing months for [source]")
+		var/list/sorted = sort_list(months.Copy())
+		if(length(months))
+			TEST_ASSERT_EQUAL(months[1], sorted[length(sorted)], "Expected the newest [source] month first")
+		for(var/month in static_data["dates"])
+			TEST_ASSERT_EQUAL((month in months), fexists("html/changelogs/[archive_dirs[source]]/[month].yml"), "Wrong [source] availability for [month]")
+
 /// Upstream's changelog is served with its machine translation for months we translated, and only those.
 /datum/unit_test/upstream_changelog_translation
 	/// Server locale before the test switched it, restored in Destroy() so a failed assertion cannot leak it

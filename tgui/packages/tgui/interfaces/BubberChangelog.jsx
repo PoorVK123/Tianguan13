@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import {
   Box,
   Button,
+  Collapsible,
   Dropdown,
   Icon,
   Image,
@@ -22,6 +23,12 @@ import {
   fetchTranslations,
   translateChangelog,
 } from './Changelog';
+
+const upstreamSources = {
+  tg: { label: '/tg/', prefix: '' },
+  bubber: { label: 'Bubber', prefix: 'bubber_' },
+  splurt: { label: 'SPLURT', prefix: 'splurt_' },
+};
 
 const icons = {
   add: { icon: 'check-circle', color: 'green' },
@@ -57,7 +64,6 @@ const DateDropdown = (props) => {
     selectedDate,
     setSelectedDate,
     selectedDateIndex,
-    setSelectedDateIndex,
   } = props;
 
   return (
@@ -71,7 +77,6 @@ const DateDropdown = (props) => {
             onClick={() => {
               const index = selectedDateIndex - 1;
 
-              setSelectedDateIndex(index);
               setSelectedDate(dates[index]);
               window.scrollTo(
                 0,
@@ -86,9 +91,6 @@ const DateDropdown = (props) => {
             autoScroll={false}
             options={dates}
             onSelected={(value) => {
-              const index = dates.indexOf(value);
-
-              setSelectedDateIndex(index);
               setSelectedDate(value);
               window.scrollTo(
                 0,
@@ -108,7 +110,6 @@ const DateDropdown = (props) => {
             onClick={() => {
               const index = selectedDateIndex + 1;
 
-              setSelectedDateIndex(index);
               setSelectedDate(dates[index]);
               window.scrollTo(
                 0,
@@ -124,7 +125,7 @@ const DateDropdown = (props) => {
 };
 
 const ChangelogList = (props) => {
-  const { contents, bubberContents, splurtContents } = props; // SPLURT EDIT ADDITION: Changelog 3
+  const { contents, bubberContents, splurtContents, emptyText } = props;
 
   const combinedDates = {};
   Object.assign(
@@ -135,7 +136,7 @@ const ChangelogList = (props) => {
   );
 
   if (Object.keys(combinedDates).length < 1) {
-    return <p>{contents}</p>;
+    return <p>{emptyText}</p>;
   }
 
   return Object.keys(combinedDates)
@@ -329,51 +330,69 @@ const SplurtChangelogEntry = (props) => {
 };
 // SPLURT EDIT ADDITION END
 
-const ServerChangelog = () => {
+const UpstreamChangelogMonth = ({ archive, dates }) => {
   const { act, data } = useBackend();
-  const { dates, translated_dates } = data;
-  const [contents, setContents] = useState('');
-  const [bubberContents, setBubberContents] = useState('');
-  const [splurtContents, setSplurtContents] = useState(''); // SPLURT EDIT ADDITION: Changelog 3
-  const [selectedDate, setSelectedDate] = useState(dates[0]);
-  const [selectedDateIndex, setSelectedDateIndex] = useState(0);
+  const [selectedMonth, setSelectedMonth] = useState(dates[0]);
+  const [monthResult, setMonthResult] = useState(null);
+  const selectedDate = dates.includes(selectedMonth) ? selectedMonth : dates[0];
+  const selectedDateIndex = dates.indexOf(selectedDate);
 
-  const hasTranslation = translated_dates?.includes(selectedDate);
+  const hasTranslation = data.translated_dates?.includes(selectedDate);
   useEffect(() => {
     if (!selectedDate) return;
     let active = true;
-    setContents('Loading changelog data...');
-    setBubberContents({});
-    setSplurtContents({});
+    setMonthResult(null);
     act('get_month', { date: selectedDate });
     const translations = hasTranslation
       ? fetchTranslations(selectedDate)
       : undefined;
-    async function loadMonth(prefix) {
+    async function loadMonth(source) {
       const response = await fetchChangelogAsset(
-        `${prefix}${selectedDate}.yml`,
+        `${upstreamSources[source].prefix}${selectedDate}.yml`,
       );
       if (!response) return;
       const month = yaml.load(await response.text(), {
         schema: yaml.CORE_SCHEMA,
       });
+      if (!month || typeof month !== 'object') return;
       const table = await translations;
       return table ? translateChangelog(month, table) : month;
     }
-    Promise.all(['', 'bubber_', 'splurt_'].map(loadMonth)).then(
-      ([tg, bubber, splurt]) => {
-        if (!active) return;
-        setContents(
-          tg || (bubber || splurt ? {} : 'Failed to load changelog data.'),
-        );
-        setBubberContents(bubber || {});
-        setSplurtContents(splurt || {});
-      },
-    );
+    const sources = archive ? [archive] : Object.keys(upstreamSources);
+    Promise.all(
+      sources.map(async (source) => [
+        source,
+        await loadMonth(source).catch(() => undefined),
+      ]),
+    ).then((entries) => {
+      if (active) {
+        setMonthResult({
+          date: selectedDate,
+          archives: Object.fromEntries(entries),
+        });
+      }
+    });
     return () => {
       active = false;
     };
-  }, [act, selectedDate, hasTranslation]);
+  }, [act, archive, selectedDate, hasTranslation]);
+
+  const archives =
+    monthResult?.date === selectedDate ? monthResult?.archives : undefined;
+  let emptyText = 'No changelog is bundled for this source.';
+  if (selectedDate && !archives) {
+    emptyText = 'Loading changelog data...';
+  } else if (archives && !Object.values(archives).some(Boolean)) {
+    emptyText = 'Failed to load changelog data.';
+  }
+  const dateDropdown = (
+    <DateDropdown
+      dates={dates}
+      selectedDate={selectedDate}
+      setSelectedDate={setSelectedMonth}
+      selectedDateIndex={selectedDateIndex}
+    />
+  );
 
   const header = (
     <Section>
@@ -398,25 +417,13 @@ const ServerChangelog = () => {
         {'You can also join our discord '}
         <a href="https://discord.com/invite/wynHVMzHzC">here</a>!
       </p>
-      <DateDropdown
-        dates={dates}
-        selectedDate={selectedDate}
-        setSelectedDate={setSelectedDate}
-        selectedDateIndex={selectedDateIndex}
-        setSelectedDateIndex={setSelectedDateIndex}
-      />
+      {!archive && dateDropdown}
     </Section>
   );
 
   const footer = (
     <Section>
-      <DateDropdown
-        dates={dates}
-        selectedDate={selectedDate}
-        setSelectedDate={setSelectedDate}
-        selectedDateIndex={selectedDateIndex}
-        setSelectedDateIndex={setSelectedDateIndex}
-      />
+      {!archive && dateDropdown}
       <h2>Licenses</h2>
       <Section title="S.P.L.U.R.T-tg">
         <p>
@@ -533,15 +540,56 @@ const ServerChangelog = () => {
 
   return (
     <>
-      {header}
+      {archive ? dateDropdown : header}
       {/* SPLURT EDIT ADDITION: Changelog 3 */}
       <ChangelogList
-        contents={contents}
-        bubberContents={bubberContents}
-        splurtContents={splurtContents}
+        contents={archives?.tg ?? {}}
+        bubberContents={archives?.bubber ?? {}}
+        splurtContents={archives?.splurt ?? {}}
+        emptyText={emptyText}
       />
       {/* SPLURT EDIT ADDITION END */}
-      {footer}
+      {archive ? (
+        <Collapsible title="Credits and licenses">
+          {header}
+          {footer}
+        </Collapsible>
+      ) : (
+        footer
+      )}
+    </>
+  );
+};
+
+const ServerChangelog = () => {
+  const { data } = useBackend();
+  const [source, setSource] = useState('tg');
+  const datesBySource = data.upstream_dates;
+
+  if (!datesBySource) {
+    return <UpstreamChangelogMonth dates={data.dates ?? []} />;
+  }
+
+  return (
+    <>
+      <Stack mb={1} wrap="wrap">
+        {Object.entries(upstreamSources).map(([key, archive]) => (
+          <Stack.Item key={key}>
+            <Button selected={source === key} onClick={() => setSource(key)}>
+              {archive.label}
+            </Button>
+          </Stack.Item>
+        ))}
+      </Stack>
+      <Collapsible title="Upstream relationship">
+        <Box>/tg/station → Bubberstation → SPLURT → SPLURT-zh → TianGuan</Box>
+        <Box color="label">These archives ship with this TianGuan version.</Box>
+      </Collapsible>
+      <UpstreamChangelogMonth
+        key={source}
+        archive={source}
+        dates={datesBySource[source] ?? []}
+      />
     </>
   );
 };

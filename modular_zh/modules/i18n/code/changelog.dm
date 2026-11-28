@@ -21,8 +21,11 @@
 
 /// Months with a compiled changelog for this source, newest first
 /datum/changelog/proc/compiled_changelog_dates(source)
+	return changelog_archive_dates(compiled_changelog_archives[source])
+
+/// Months actually present in a bundled archive directory, newest first.
+/datum/changelog/proc/changelog_archive_dates(archive_dir)
 	var/list/dates = list()
-	var/archive_dir = compiled_changelog_archives[source]
 	if(!archive_dir)
 		return dates
 	for(var/archive_file in sort_list(flist(archive_dir)))
@@ -55,6 +58,13 @@
 	.["localization_dates"] = compiled_changelog_dates("localization")
 	.["tianguan_dates"] = compiled_changelog_dates("tianguan")
 	.["translated_dates"] = translated_changelog_dates()
+	// TianGuan's source picker needs each archive's own months, rather than their union.
+	if(length(.["tianguan_dates"]))
+		.["upstream_dates"] = list(
+			"tg" = changelog_archive_dates("html/changelogs/archive/"),
+			"bubber" = changelog_archive_dates("html/changelogs/bubber_archive/"),
+			"splurt" = changelog_archive_dates("html/changelogs/splurt_archive/"),
+		)
 
 /datum/changelog/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
 	. = ..()

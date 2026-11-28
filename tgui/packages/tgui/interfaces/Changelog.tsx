@@ -493,31 +493,38 @@ export class ChangelogContent extends Component<
 }
 
 export function ChangelogTabs({ children }: PropsWithChildren) {
-  const [source, setSource] = useState<ChangelogSource>('upstream');
+  const [selectedSource, setSource] = useState<ChangelogSource>();
   const { data } = useBackend<ChangelogData>();
+  const hasTianGuan = Boolean(data.tianguan_dates?.length);
+  const source = selectedSource ?? (hasTianGuan ? 'tianguan' : 'upstream');
+  const upstreamTab = (
+    <Tabs.Tab
+      selected={source === 'upstream'}
+      onClick={() => setSource('upstream')}
+    >
+      {hasTianGuan ? 'Upstream changelogs' : 'Changelog'}
+    </Tabs.Tab>
+  );
+
   return (
     <>
       <Tabs>
-        <Tabs.Tab
-          selected={source === 'upstream'}
-          onClick={() => setSource('upstream')}
-        >
-          Changelog
-        </Tabs.Tab>
-        <Tabs.Tab
-          selected={source === 'localization'}
-          onClick={() => setSource('localization')}
-        >
-          Localization changes
-        </Tabs.Tab>
-        {data.tianguan_dates?.length ? (
+        {!hasTianGuan && upstreamTab}
+        {hasTianGuan && (
           <Tabs.Tab
             selected={source === 'tianguan'}
             onClick={() => setSource('tianguan')}
           >
             TianGuan updates
           </Tabs.Tab>
-        ) : null}
+        )}
+        <Tabs.Tab
+          selected={source === 'localization'}
+          onClick={() => setSource('localization')}
+        >
+          Localization changes
+        </Tabs.Tab>
+        {hasTianGuan && upstreamTab}
       </Tabs>
       {source === 'upstream' ? (
         children
