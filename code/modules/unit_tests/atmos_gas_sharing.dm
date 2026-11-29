@@ -1,0 +1,35 @@
+/datum/unit_test/atmos_gas_sharing/Run()
+	var/datum/gas_mixture/turf/first = allocate(/datum/gas_mixture/turf)
+	var/datum/gas_mixture/turf/second = allocate(/datum/gas_mixture/turf)
+	first.temperature = second.temperature = T20C
+	first.moles = list(/datum/gas/nitrogen = 30, /datum/gas/oxygen = 12)
+	second.moles = list(/datum/gas/nitrogen = 10, /datum/gas/carbon_dioxide = 8)
+	first.archive()
+	second.archive()
+
+	first.share(second, 0.25, 0.5)
+
+	TEST_ASSERT_EQUAL(first.moles[/datum/gas/nitrogen], 25, "Nitrogen should move using the first mixture's coefficient.")
+	TEST_ASSERT_EQUAL(second.moles[/datum/gas/nitrogen], 15, "")
+	TEST_ASSERT_EQUAL(first.moles[/datum/gas/oxygen], 9, "")
+	TEST_ASSERT_EQUAL(second.moles[/datum/gas/oxygen], 3, "")
+	TEST_ASSERT_EQUAL(first.moles[/datum/gas/carbon_dioxide], 4, "Carbon dioxide should move using the second mixture's coefficient.")
+	TEST_ASSERT_EQUAL(second.moles[/datum/gas/carbon_dioxide], 4, "")
+	TEST_ASSERT_EQUAL(first.moles[3], /datum/gas/carbon_dioxide, "Gases already present keep their processing order.")
+	TEST_ASSERT_EQUAL(second.moles[3], /datum/gas/oxygen, "")
+	TEST_ASSERT_EQUAL(first.last_share, 12, "")
+	TEST_ASSERT_EQUAL(first.moles_archive[/datum/gas/nitrogen], 30, "Existing archived values are independent of the transfer.")
+	TEST_ASSERT_EQUAL(second.moles_archive[/datum/gas/nitrogen], 10, "")
+
+	var/datum/gas_mixture/immutable/planetary/planet = allocate(/datum/gas_mixture/immutable/planetary)
+	planet.initial_gas = list(/datum/gas/nitrogen = 45)
+	planet.initial_temperature = T20C + 100
+	planet.garbage_collect()
+	first.archive()
+	first.share(planet, 0.25, 0.5)
+
+	TEST_ASSERT_EQUAL(length(planet.moles), 1, "An immutable mixture must restore its composition after sharing.")
+	TEST_ASSERT_EQUAL(planet.moles[/datum/gas/nitrogen], 45, "")
+	TEST_ASSERT_EQUAL(planet.temperature, planet.initial_temperature, "")
+	TEST_ASSERT_EQUAL(first.moles[/datum/gas/nitrogen], 35, "")
+	TEST_ASSERT(first.temperature > T20C, "The immutable mixture should still heat its mutable neighbor.")

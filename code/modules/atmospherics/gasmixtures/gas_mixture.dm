@@ -356,8 +356,7 @@ GLOBAL_LIST_INIT(meta_gas_info, meta_gas_list()) //see ATMOSPHERICS/gas_types.dm
 	var/list/sharer_cached_moles = sharer.moles
 	var/list/sharer_cached_moles_archive = sharer.moles_archive
 
-	var/list/only_in_sharer = sharer_cached_moles - cached_moles
-	var/list/only_in_cached = cached_moles - sharer_cached_moles
+	var/list/missing_gases = cached_moles ^ sharer_cached_moles
 
 	var/temperature_delta = temperature_archived - sharer.temperature_archived
 	var/temp_delta_threshold = abs(temperature_delta) > MINIMUM_TEMPERATURE_DELTA_TO_CONSIDER
@@ -376,13 +375,14 @@ GLOBAL_LIST_INIT(meta_gas_info, meta_gas_list()) //see ATMOSPHERICS/gas_types.dm
 
 	//GAS TRANSFER
 
-	//Prep
-	for(var/gas_id in only_in_sharer) //create gases not in our cache
-		cached_moles[gas_id] = 0
-		cached_moles_archive[gas_id] = 0
-	for(var/gas_id in only_in_cached) //create gases not in the sharing mix
-		sharer_cached_moles[gas_id] = 0
-		sharer_cached_moles_archive[gas_id] = 0
+	// Append missing gases in their original mixture's order.
+	for(var/gas_id in missing_gases)
+		if(gas_id in cached_moles)
+			sharer_cached_moles[gas_id] = 0
+			sharer_cached_moles_archive[gas_id] = 0
+		else
+			cached_moles[gas_id] = 0
+			cached_moles_archive[gas_id] = 0
 
 	var/list/cached_specific_heat = GAS_META[META_GAS_SPECIFIC_HEAT]
 	for(var/gas_id in cached_moles) //transfer gases
@@ -429,9 +429,9 @@ GLOBAL_LIST_INIT(meta_gas_info, meta_gas_list()) //see ATMOSPHERICS/gas_types.dm
 				if(abs(new_sharer_heat_capacity/old_sharer_heat_capacity - 1) < 0.1) // <10% change in sharer heat capacity
 					temperature_share(sharer, OPEN_HEAT_TRANSFER_COEFFICIENT)
 
-	if(length(only_in_sharer + only_in_cached)) //if all gases were present in both mixtures, we know that no gases are 0
-		garbage_collect(only_in_cached) //any gases the sharer had, we are guaranteed to have. gases that it didn't have we are not.
-		sharer.garbage_collect(only_in_sharer) //the reverse is equally true
+	if(length(missing_gases))
+		garbage_collect()
+		sharer.garbage_collect()
 	else if (initial(sharer.gc_share))
 		sharer.garbage_collect()
 
@@ -500,21 +500,31 @@ GLOBAL_LIST_INIT(meta_gas_info, meta_gas_list()) //see ATMOSPHERICS/gas_types.dm
 	if(!length(cached_moles))
 		return
 
-	var/list/pre_formation = list()
-	var/list/mid_formation = list()
-	var/list/post_formation = list()
-	var/list/fires = list()
+	var/list/reactions
+	var/list/mid_formation
+	var/list/post_formation
+	var/list/fires
 	var/list/gas_reactions = SSair.gas_reactions
 	for(var/gas_id in cached_moles)
 		var/list/reaction_set = gas_reactions[gas_id]
 		if(!reaction_set)
 			continue
-		pre_formation += reaction_set[1]
+		// Allocate the phase lists only when a gas has candidate reactions.
+		if(!reactions)
+			reactions = list()
+			mid_formation = list()
+			post_formation = list()
+			fires = list()
+		reactions += reaction_set[1]
 		mid_formation += reaction_set[2]
 		post_formation += reaction_set[3]
 		fires += reaction_set[4]
 
-	var/list/reactions = pre_formation + mid_formation + post_formation + fires
+	if(!reactions)
+		return
+	reactions += mid_formation
+	reactions += post_formation
+	reactions += fires
 
 	if(!length(reactions))
 		return
