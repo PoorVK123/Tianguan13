@@ -11414,6 +11414,7 @@
 #include "modular_tianguan\modules\emote_audio\code\emote_cooldown.dm"
 #include "modular_tianguan\modules\mining_balance\code\mining_balance.dm"
 #include "modular_tianguan\modules\research_experiments\code\research_experiments.dm"
+#include "modular_tianguan\modules\nova_loadout\code\nova_loadout.dm"
 #include "modular_tianguan\modules\samurai_equipment\code\samurai_equipment.dm"
 #include "modular_tianguan\modules\round_logs_archive\code\round_logs_archive.dm"
 #include "modular_tianguan\modules\sop_book\code\sop_book.dm"
