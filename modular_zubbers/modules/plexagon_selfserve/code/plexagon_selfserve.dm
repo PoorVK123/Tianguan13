@@ -238,7 +238,7 @@
 	to_chat(human_user, span_warning(LANG("datum.27eca51e943fbed9", null)))
 	to_chat(human_user, span_notice(LANG("datum.fb8a87c6857f71ad", list(shame_box.locked_contents))))
 	computer.say(
-		message = LANG("datum.clock_out_equipment_notice", null),
+		message = LANG("datum.2e72f733cfd7f3b6", null),
 		forced = TRUE,
 	)
 	return TRUE

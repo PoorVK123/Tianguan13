@@ -188,7 +188,7 @@
 /obj/item/clothing/accessory/dogtag/allergy/Initialize(mapload, allergy_string)
 	. = ..()
 	if(allergy_string)
-		display = span_notice(LANG("obj.medicine_allergy_dogtag_list", list(allergy_string)))
+		display = span_notice(LANG("obj.307b55e738e9220c", list(allergy_string)))
 	else
 		display = span_notice("The dogtag is all scratched up.")
 
