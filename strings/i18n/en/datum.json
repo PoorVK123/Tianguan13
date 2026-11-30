@@ -8179,6 +8179,7 @@
 	"datum.2e6efe3897c1415a": "cafe latte",
 	"datum.2e6fd382e957cf40": "...and after a moment you finish reforming!",
 	"datum.2e720d73fc21059f": "Replaces the mind of your guardian with that of a different ghost.",
+	"datum.2e72f733cfd7f3b6": "Your restricted work equipment has been stored in a lockbox. You can retrieve it after clocking back in.",
 	"datum.2e7397dc20b35a3e": "folder",
 	"datum.2e743e65b15c86e7": "glows brightly!",
 	"datum.2e75d7a5b4291ff4": "Sometimes even murder aliens need to have a little lie down.",
@@ -20488,6 +20489,7 @@
 	"datum.736ddf5d50050837": "a bad joke",
 	"datum.736e03c899a3adc7": "CentCom Official Plasmaman",
 	"datum.737193cdc89f2fc3": "Neck Frills (New)",
+	"datum.73741fd344f5d5b2": "stops wagging {0} tail.",
 	"datum.7374708aa2331ed2": "Interdiction Lens",
 	"datum.7375f194345414e5": "the night",
 	"datum.737700ae95d9b156": "It can be turned into \\a {0} with {1}!",
@@ -28516,6 +28518,7 @@
 	"datum.a0cd405c6048415b": "There is an immediate serious threat to the station. Martial law is in effect. Random searches are allowed and advised. Non-security personnel are required to obey all relevant instructions from security and command staff.",
 	"datum.a0d1e6e2802ac31e": "Washing Machine Board",
 	"datum.a0d2537b97d3f0b4": "There seems to be a pair of buses that pulled over for repairs. What were they doing...? Their shipment sure  seems to be filled with a strange mix. Anyway, it looks like some people tried to fix it up for a long time but didn't really get anywhere...",
+	"datum.a0d38310066a3cf9": "wags {0} tail.",
 	"datum.a0d52624bfc54ea2": "You charge your laser to fend it off.",
 	"datum.a0d61db348dbfcb5": "He insists that \\\"he knows what he's doing\\\".",
 	"datum.a0d626a6826f8177": "Your brain feels like it's on fire!",
@@ -36925,7 +36928,6 @@
 	"datum.cffec19bea0c3e02": "Fluoride Stare",
 	"datum.cffee2e200f2252a": "alien floor tile",
 	"datum.cfff3cbebde0647f": "Contains one Słońce Plasma Projector. Spews an inaccurate stream of searing plasma out the magnetic barrel so long as it has power.",
-	"datum.clock_out_equipment_notice": "Your restricted work equipment has been stored in a lockbox. You can retrieve it after clocking back in.",
 	"datum.d000a673ca4d930e": "they're too far!",
 	"datum.d0016a6e004fa17e": "\\The {0} gets an enraged look at {1}!",
 	"datum.d002fe899a5cf5f3": "Autolathe Circuit Board",
@@ -45448,7 +45450,5 @@
 	"datum.fff906223245ebab": "Aborted download of file {0}.",
 	"datum.fffb5226d40643e1": "Janicart Upgrade",
 	"datum.fffd7566cf07c7d3": "NEON CARPET: Yellow, Lime, and Teal Goodie Pack",
-	"datum.ffff624cb1951faa": "Hemoglobin Iced Tea",
-	"datum.tail_wag_start": "wags {0} tail.",
-	"datum.tail_wag_stop": "stops wagging {0} tail."
+	"datum.ffff624cb1951faa": "Hemoglobin Iced Tea"
 }

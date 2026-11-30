@@ -10310,6 +10310,7 @@
 	"obj.3070fd4dd6f95617": "wooden fence meant to keep animals in.",
 	"obj.3071fdcf4890576d": "You should unfold {0} before changing it!",
 	"obj.3078728809905161": "A very fluffy coat that can glow - the name \\\"Zen\\\" Is written on the tag.\\n<span class='notice'>This coat can be toggled to glow! Alt-Right Click to toggle!</span>",
+	"obj.307b55e738e9220c": "The dogtag lists these medicine allergies: {0}",
 	"obj.307bfca181ce2c58": "oxygen candle",
 	"obj.307d05d05cf03143": "You can remove the light tube by {0}.",
 	"obj.307d45127954c385": "A heavily-armored exosuit worn by warriors of the Nar'Sien cult. It can withstand hard vacuum.",
@@ -54172,6 +54173,5 @@
 	"obj.fffd47bf84ef4e8a": "- \\The {0}'s system degradation is at stage {1} of {2}</b>.",
 	"obj.ffff29ef06ac5b23": "You beat yourself over the head with {0}!",
 	"obj.ffff624cb1951faa": "Hemoglobin Iced Tea",
-	"obj.ffffb0d89b630073": "It's made of AUTHENTIC faux-leather and has a price-tag still attached. Its owner must be a real professional.",
-	"obj.medicine_allergy_dogtag_list": "The dogtag lists these medicine allergies: {0}"
+	"obj.ffffb0d89b630073": "It's made of AUTHENTIC faux-leather and has a price-tag still attached. Its owner must be a real professional."
 }
