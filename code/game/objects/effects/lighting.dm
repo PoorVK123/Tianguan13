@@ -41,3 +41,6 @@
 
 /obj/effect/dummy/lighting_obj/moblight/species
 	name = "species lighting"
+
+/obj/effect/dummy/lighting_obj/moblight/anti_glow
+	light_system = COMPLEX_LIGHT

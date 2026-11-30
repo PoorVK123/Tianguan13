@@ -39,10 +39,7 @@
 	if (!initial(eyes_organ.eye_color_left))
 		eyes_organ.eye_color_left = value
 
-	if(hetero) // Don't override the snowflakes please
-		return
-
-	if (!initial(eyes_organ.eye_color_right))
+	if (!hetero && !initial(eyes_organ.eye_color_right))
 		eyes_organ.eye_color_right = value
 	eyes_organ.refresh()
 

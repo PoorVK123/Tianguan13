@@ -243,7 +243,7 @@
 		return
 
 	//taking the actual picture
-	var/turf/flash_origin = flash_enabled ? get_turf(light_holder) : null
+	var/turf/flash_origin = flash_enabled ? (get_turf(light_holder) || get_turf(user)) : null
 	on_flash(target, user)
 	var/list/mobs_spotted = list()
 	var/list/dead_spotted = list()

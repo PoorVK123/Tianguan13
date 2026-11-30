@@ -3,6 +3,8 @@
 	mannequin.dna.mutant_bodyparts = list()
 
 	// Set up the dummy for its photoshoot
+	mannequin.cleanse_quirk_datums()
+	mannequin.eye_color_heterochromatic = FALSE
 	apply_prefs_to(mannequin, TRUE, visuals_only = TRUE)
 
 	switch(preview_pref)
@@ -40,13 +42,16 @@
 	// Apply visual quirks
 	// Yes we do it every time because it needs to be done after job gear
 	if(SSquirks?.initialized)
-		// And yes we need to clean all the quirk datums every time
-		mannequin.cleanse_quirk_datums()
 		for(var/quirk_name in all_quirks)
 			var/datum/quirk/quirk_type = SSquirks.quirks[quirk_name]
 			if(!(initial(quirk_type.quirk_flags) & QUIRK_CHANGES_APPEARANCE))
 				continue
 			mannequin.add_quirk(quirk_type, parent)
+
+	// The appearance middleware can replace eye organs after the ordinary preference pass.
+	var/datum/preference/color/heterochromatic/eye_preference = GLOB.preference_entries[/datum/preference/color/heterochromatic]
+	if(eye_preference.is_accessible(src))
+		eye_preference.apply_to_human(mannequin, read_preference(eye_preference.type), src)
 
 	// SPLURT EDIT START - Ensure underwear updates properly when preview body changes
 	mannequin.update_underwear_on_bodytype_change()

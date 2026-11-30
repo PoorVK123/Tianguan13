@@ -23348,6 +23348,7 @@
 	"obj.6c9632780532c668": "{0} clamps the box of hugs on {1} jugular! Guess it wasn't such a hugbox after all..",
 	"obj.6c977e850e0f5ad8": "No pain, no gain...",
 	"obj.6c97dfe2704ff103": "battle rifle magazine (.38 DumDum)",
+	"obj.6c9854cfc30604be": "Stores restricted work equipment while a crew member is off duty. The crew member can retrieve the equipment after clocking back in.",
 	"obj.6c99e0e228b4e5b6": "portable ethereal disco ball",
 	"obj.6c9b79ef9ba77c8e": "{0} falls apart with a thud, spilling shining extract everywhere!",
 	"obj.6c9d4ca378ab8496": "A toast for progress!",
@@ -43765,7 +43766,6 @@
 	"obj.cbee74f78c270d52": "Monitors patient vitals and displays surgery steps. Can be loaded with surgery disks to perform experimental procedures. Automatically syncs to operating tables within its line of sight for surgical tech advancement.",
 	"obj.cbf10daf481d2098": "You've been impaled by \\a {0}!",
 	"obj.cbf28bc71b41a6d5": "sugar cookie",
-	"obj.cbf3b59729101122": "Holds a crew's restricted equipment while they are temporarily assigned off-duty. A service contract between Nanotrasen and Lustwish stipulates that company issued batons, masks, restraints, and other equipment are not to be used for recreational purposes. Employees may purchase recreational provisions from an approved vendor.",
 	"obj.cbf3edec4425ca08": "\\improper Command Outfitting Station",
 	"obj.cbf68feecd0b34f9": "paper - 'Tarkon Detainment Record'",
 	"obj.cbf74e0943ee0ca9": "{0} flickers to life, casting eerie shadows around it.",
@@ -54988,5 +54988,6 @@
 	"obj.fffd47bf84ef4e8a": "- \\The {0}'s system degradation is at stage {1} of {2}</b>.",
 	"obj.ffff29ef06ac5b23": "You beat yourself over the head with {0}!",
 	"obj.ffff624cb1951faa": "Hemoglobin Iced Tea",
-	"obj.ffffb0d89b630073": "It's made of AUTHENTIC faux-leather and has a price-tag still attached. Its owner must be a real professional."
+	"obj.ffffb0d89b630073": "It's made of AUTHENTIC faux-leather and has a price-tag still attached. Its owner must be a real professional.",
+	"obj.medicine_allergy_dogtag_list": "The dogtag lists these medicine allergies: {0}"
 }

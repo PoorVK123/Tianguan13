@@ -16,11 +16,13 @@
 	integrity_failure = 0 //prevents bust_open from firing
 	/// var to check if it got opened by a key
 	var/spawned_loot = FALSE
+	/// Whether this chest requires a key before its first opening.
+	var/requires_skeleton_key = TRUE
 	/// What random loot spawner our chest uses
 	var/loot_to_spawn = /obj/effect/spawner/random/mining_loot
 
 /obj/structure/closet/crate/necropolis/tendril/item_interaction(mob/living/user, obj/item/tool, list/modifiers)
-	if(!istype(tool, /obj/item/skeleton_key) || spawned_loot)
+	if(!requires_skeleton_key || !istype(tool, /obj/item/skeleton_key) || spawned_loot)
 		return ..()
 	new loot_to_spawn(src)
 
@@ -34,7 +36,7 @@
 	if(!.)
 		return FALSE
 
-	if(!broken && !force && !spawned_loot)
+	if(requires_skeleton_key && !broken && !force && !spawned_loot)
 		balloon_alert(user, LANG("obj.d43b69873ab22a2f", null))
 		return FALSE
 

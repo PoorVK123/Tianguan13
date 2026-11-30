@@ -27,7 +27,7 @@
  * * pitch_range - Amount of pitch variance for each blooper, percentage between 0 - 100,  converted and clamped to datum's max/min values
  * * preview - Whether the user explicitly requested this preview from character settings
  */
-/datum/blooper/proc/play_bloop(atom/movable/speaker, list/listeners, message, distance, volume, speed, pitch, pitch_range, preview = FALSE)
+/datum/blooper/proc/play_bloop(atom/movable/speaker, list/listeners, message, distance, volume, speed, pitch, pitch_range, preview = FALSE, tts_pending = FALSE)
 	if(!COOLDOWN_FINISHED(speaker, blooper_cooldown))
 		return
 	volume = min(volume, 100)
@@ -38,7 +38,10 @@
 	if(!preview)
 		listeners = listeners.Copy()
 		for(var/mob/target_mob in listeners)
-			if(target_mob.client && !target_mob.client.prefs.read_preference(/datum/preference/toggle/hear_blooper))
+			var/datum/preferences/preferences = target_mob.client?.prefs
+			if(!preferences)
+				continue
+			if(!preferences.read_preference(/datum/preference/toggle/hear_blooper) || (tts_pending && preferences.read_preference(/datum/preference/choiced/sound_tts) != TTS_SOUND_OFF && preferences.read_preference(/datum/preference/numeric/volume/sound_tts_volume) > 0))
 				listeners -= target_mob
 	if(!length(listeners) || !length(soundpath_list))
 		return

@@ -353,14 +353,14 @@ GLOBAL_DATUM_INIT(crewmonitor, /datum/crewmonitor, new)
 		return
 	switch (action)
 		if ("select_person")
-			var/mob/living/silicon/ai/AI = usr
+			var/mob/living/silicon/ai/AI = ui.user
 			if(!istype(AI))
 				return
 			// We need to do this because the ID might add an honorific and otherwise break tracking
 			var/mob/living/target = locate(params["ref"]) in GLOB.mob_living_list
 			if(isnull(target))
 				return
-			AI.ai_tracking_tool.track_mob(AI, target)
+			return AI.ai_tracking_tool.track_mob(AI, target)
 
 // #undef SENSORS_UPDATE_PERIOD // BUBBER EDIT REMOVAL - Defined in code/__DEFINES/~~bubber_defines/misc.dm
 #undef UNKNOWN_JOB_ID

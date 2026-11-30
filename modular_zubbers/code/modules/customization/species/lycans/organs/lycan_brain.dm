@@ -4,6 +4,7 @@
 	desc = "A larger than average, albeit slightly smoother brain. The hypothalamus seems larger than normal." // I read in a random medical artical that the hypothalamus controls aggression.
 	actions_types = list(/datum/action/cooldown/spell/beast_form)
 	var/last_slot
+	var/last_slot_owner
 	var/to_human_sfx = 'modular_zubbers/code/modules/customization/species/lycans/transform.ogg'
 	var/to_lycan_sfx = 'modular_zubbers/code/modules/customization/species/lycans/transform.ogg'
 
@@ -20,8 +21,9 @@
 		return
 
 	var/client/target_client = owner?.client
-	if (!isnull(target_client))
+	if(!isnull(target_client))
 		last_slot = target_client.prefs.savefile.get_entry("default_slot")
+		last_slot_owner = target_client.ckey
 
 /obj/item/organ/brain/lycan/proc/enter_beast_form()
 	owner.apply_status_effect(/datum/status_effect/beast_form)

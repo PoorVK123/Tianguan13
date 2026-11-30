@@ -19,8 +19,8 @@
 
 	var/list/atoms = list()
 	var/list/lighting = list()
-	var/list/flash_exposure = list()
-	// The live flash is a movable light overlay, outside the static light used by the photo.
+	var/list/overlay_exposure = list()
+	// Movable lights are rendered client-side and are not part of the static lighting image.
 	var/list/flash_turfs = (flash_origin && light_range > 0) ? get_hear_turfs(CEILING(light_range, 1), flash_origin) : null
 	var/skip_normal = FALSE
 	var/wipe_atoms = FALSE
@@ -48,9 +48,12 @@
 			lighting_overlay.underlays += backdrop
 			lighting_overlay.blend_mode = BLEND_MULTIPLY
 			lighting += lighting_overlay
+			var/exposure = CLAMP01(T.get_dynamic_lumcount())
 			if(T in flash_turfs)
 				var/distance = get_dist(flash_origin, T)
-				flash_exposure[lighting_overlay] = CLAMP01(light_power * (1 - distance / light_range))
+				exposure = max(exposure, CLAMP01(light_power * (1 - distance / light_range)))
+			if(exposure)
+				overlay_exposure[lighting_overlay] = exposure
 		for(var/atom/found_atom as anything in T.contents)
 			if(HAS_TRAIT(found_atom, TRAIT_INVISIBLE_TO_CAMERA))
 				if(see_ghosts)
@@ -129,7 +132,7 @@
 			if(!img)
 				CHECK_TICK
 				continue
-			var/exposure = flash_exposure[clone]
+			var/exposure = overlay_exposure[clone]
 			if(exposure)
 				img.MapColors(1,0,0, 0,1,0, 0,0,1, exposure,exposure,exposure)
 			// Center of the image in X

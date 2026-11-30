@@ -194,9 +194,13 @@
  *  tracked - The person being tracked.
  */
 /datum/trackable/proc/track_mob(mob/living/tracker, mob/living/tracked)
-	if(!tracker || tracker.stat == DEAD)
-		return
-	// Need to make sure the tracked mob is in our list
-	track_name(tracker, tracked.name)
+	if(!tracker || tracker.stat == DEAD || QDELETED(tracked))
+		return FALSE
+	if(!tracked.can_track(tracking_holder))
+		to_chat(tracker, span_notice(LANG("datum.cf66c0460910afcc", null)))
+		return FALSE
+	to_chat(tracker, span_notice(LANG("datum.9d0448f5768d3319", list(tracked.name))))
+	set_tracked_mob(tracked)
+	return TRUE
 
 #undef CAMERA_TICK_LIMIT

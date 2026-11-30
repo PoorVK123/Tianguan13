@@ -182,7 +182,6 @@
 	"datum.00fef8eeb17d172f": "A gas commonly produced by burning carbon fuels. You're constantly producing this in your lungs.",
 	"datum.01026de0fd73ae28": "Bluespace Artillery firing protocols have been {0}",
 	"datum.0102c5732ce4c03a": "Allows for the construction of a 10 Commandments AI Core Module.",
-	"datum.0103294490a9c6fb": " {0} tail.",
 	"datum.0105be06c7ddaf40": "Error -- Could not open a connection to unit:{0}",
 	"datum.010ad0e085d619a5": "Rescue anyone caught and arrested by security.",
 	"datum.010bcc1fee166db1": "ARE YOU SURE that you want to hard delete this type? It will cause MASSIVE lag.",
@@ -2348,7 +2347,6 @@
 	"datum.0d1d0ead7580ab65": "Reset",
 	"datum.0d1d16978a6c2dc9": "When you're messing with the occult, who knows what you're going to get?",
 	"datum.0d1ffa7867d65c88": "there is already a circuitboard inside!",
-	"datum.0d20494ac301e016": "A service contract between Nanotrasen and Lustwish stipulates that company issued batons, masks, restraints, and other equipment are not to be used for recreational purposes. Employees may purchase recreational provisions from an approved vendor. Your restricted items have been placed in a lockbox to be retrieved after punch in.",
 	"datum.0d20eb37685d39d8": "Blacksmithing Tools Pack",
 	"datum.0d22313870efc61a": "spendtime",
 	"datum.0d22db933ed932bd": "Purple Fannypack",
@@ -37989,6 +37987,7 @@
 	"datum.cffec19bea0c3e02": "Fluoride Stare",
 	"datum.cffee2e200f2252a": "alien floor tile",
 	"datum.cfff3cbebde0647f": "Contains one Słońce Plasma Projector. Spews an inaccurate stream of searing plasma out the magnetic barrel so long as it has power.",
+	"datum.clock_out_equipment_notice": "Your restricted work equipment has been stored in a lockbox. You can retrieve it after clocking back in.",
 	"datum.d000a673ca4d930e": "they're too far!",
 	"datum.d0016a6e004fa17e": "\\The {0} gets an enraged look at {1}!",
 	"datum.d002fe899a5cf5f3": "Autolathe Circuit Board",
@@ -46751,5 +46750,7 @@
 	"datum.fff906223245ebab": "Aborted download of file {0}.",
 	"datum.fffb5226d40643e1": "Janicart Upgrade",
 	"datum.fffd7566cf07c7d3": "NEON CARPET: Yellow, Lime, and Teal Goodie Pack",
-	"datum.ffff624cb1951faa": "Hemoglobin Iced Tea"
+	"datum.ffff624cb1951faa": "Hemoglobin Iced Tea",
+	"datum.tail_wag_start": "wags {0} tail.",
+	"datum.tail_wag_stop": "stops wagging {0} tail."
 }

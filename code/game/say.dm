@@ -119,7 +119,7 @@ GLOBAL_LIST_INIT(freqtospan, list(
 /atom/movable/proc/do_tts_message(message, language, message_mods, list/tts_filter, list/hearers, list/eavesdroppers) // ZH EDIT CHANGE - TTS_EXPRESSION - Added eavesdroppers.
 	set waitfor = FALSE
 
-	if(!SStts.tts_enabled || !base_tts_voice() || HAS_TRAIT(src, TRAIT_SIGN_LANG) || HAS_TRAIT(src, TRAIT_UNKNOWN_VOICE) || message_mods[MODE_CUSTOM_SAY_ERASE_INPUT])
+	if(!can_send_speech_tts(message_mods))
 		return
 
 	var/list/filter = list()
@@ -135,6 +135,9 @@ GLOBAL_LIST_INIT(freqtospan, list(
 
 /atom/movable/proc/get_tts_voice(list/filter, list/special_filter)
 	return base_tts_voice()
+
+/atom/movable/proc/can_send_speech_tts(list/message_mods)
+	return SStts.is_runtime_enabled() && base_tts_voice() && !HAS_TRAIT(src, TRAIT_SIGN_LANG) && !HAS_TRAIT(src, TRAIT_UNKNOWN_VOICE) && !message_mods?[MODE_CUSTOM_SAY_ERASE_INPUT]
 
 /// Voice before speaker-specific effects such as masks and silicon filters.
 /atom/movable/proc/base_tts_voice()

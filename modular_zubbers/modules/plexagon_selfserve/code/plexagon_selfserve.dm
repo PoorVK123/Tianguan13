@@ -238,7 +238,7 @@
 	to_chat(human_user, span_warning(LANG("datum.27eca51e943fbed9", null)))
 	to_chat(human_user, span_notice(LANG("datum.fb8a87c6857f71ad", list(shame_box.locked_contents))))
 	computer.say(
-		message = "A service contract between Nanotrasen and Lustwish stipulates that company issued batons, masks, restraints, and other equipment are not to be used for recreational purposes. Employees may purchase recreational provisions from an approved vendor. Your restricted items have been placed in a lockbox to be retrieved after punch in.",
+		message = LANG("datum.clock_out_equipment_notice", null),
 		forced = TRUE,
 	)
 	return TRUE

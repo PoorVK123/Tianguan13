@@ -4,7 +4,9 @@
 /datum/status_effect/beast_form
 	id = "lycan_beast_form"
 	alert_type = null // TODO - maybe add an alert??
-	var/datum/species/initial_species
+	var/datum/dna/initial_dna
+	var/datum/weakref/preference_owner
+	var/initial_character_slot
 	/// The body size before the Large Transformation quirk was applied.
 	var/size_before_transformation
 
@@ -21,38 +23,39 @@
 	if (!istype(lycan_brain))
 		return FALSE
 
-	initial_species = human_owner.dna.species
 	var/large_transformation = human_owner.has_quirk(/datum/quirk/big_transformation)
 
 	var/datum/species/human/cursekin/current_wolf = human_owner.dna.species
 	if(!istype(current_wolf))
 		return FALSE
+	initial_dna = new
+	human_owner.dna.copy_dna(initial_dna)
+	initial_dna.real_name = human_owner.real_name
 
 	human_owner.visible_message(span_warning(LANG("datum.f7058ab91c345f3a", list(human_owner, human_owner.p_their()))))
 
 	var/client/target_client = human_owner.client
+	var/datum/brain_trauma/severe/split_personality/personality = human_owner.has_trauma_type(/datum/brain_trauma/severe/split_personality)
+	if(personality)
+		target_client = personality.get_original_client()
 	if (!isnull(target_client))
 		var/name = human_owner.real_name
-		var/slot = target_client.prefs.read_preference(/datum/preference/numeric/cursekin_char_slot)
-		var/transfer = TRUE
-		if (isnull(lycan_brain.last_slot))
-			lycan_brain.last_slot = target_client.prefs.savefile.get_entry("default_slot")
-		target_client.prefs.load_character(slot)
-		if (!ispath(target_client.prefs.read_preference(/datum.preference/choiced/species), current_wolf.lycanthropy_species))
-			to_chat(human_owner, span_warning(LANG("datum.3a13b8e9d320fe96", null)))
-			target_client.prefs.load_character(lycan_brain.last_slot)
-			human_owner.set_species(current_wolf.lycanthropy_species, TRUE, TRUE, FALSE)
-			lycan_brain.last_slot = null // allows for easier switching in later procs
-			transfer = FALSE
-
-		if (transfer)
-			target_client.prefs.safe_transfer_prefs_to_with_damage(human_owner)
+		var/datum/preferences/preferences = target_client.prefs
+		var/previous_slot = preferences.default_slot
+		var/slot = preferences.read_preference(/datum/preference/numeric/cursekin_char_slot)
+		if(preferences.load_character(slot) && ispath(preferences.read_preference(/datum/preference/choiced/species), current_wolf.lycanthropy_species))
+			preference_owner = WEAKREF(target_client)
+			initial_character_slot = lycan_brain.last_slot_owner == target_client.ckey ? lycan_brain.last_slot : previous_slot
+			preferences.safe_transfer_prefs_to_with_damage(human_owner)
 			human_owner.real_name = name
 			human_owner.name = name
 			SSquirks.OverrideQuirks(human_owner, target_client, spawn_items = FALSE)
 			human_owner.dna.update_dna_identity()
-
-			target_client.prefs.load_character(lycan_brain.last_slot)
+		else
+			to_chat(human_owner, span_warning(LANG("datum.3a13b8e9d320fe96", null)))
+			human_owner.set_species(current_wolf.lycanthropy_species, TRUE, TRUE, FALSE)
+		if(preferences.default_slot != previous_slot)
+			preferences.load_character(previous_slot)
 	else
 		human_owner.set_species(current_wolf.lycanthropy_species, TRUE, TRUE, FALSE)
 
@@ -66,33 +69,47 @@
 	. = ..()
 
 	var/mob/living/carbon/human_owner = owner
-	if (!istype(human_owner))
+	if(!istype(human_owner) || !initial_dna)
 		return
 
 	var/obj/item/organ/brain/lycan/lycan_brain = human_owner.get_organ_by_type(/obj/item/organ/brain/lycan)
 	if (!istype(lycan_brain))
 		if(size_before_transformation)
 			human_owner.update_size(size_before_transformation)
+		REMOVE_TRAIT(human_owner, TRAIT_BEAST_FORM, SPECIES_TRAIT)
 		return
 
 	human_owner.visible_message(span_warning(LANG("datum.546643253e4342bc", list(human_owner))))
 
-	if (lycan_brain.last_slot)
-		var/client/target_client = human_owner.client
-		if (isnull(target_client))
-			human_owner.set_species(initial_species, TRUE, TRUE, FALSE)
-		else
-			target_client.prefs.load_character(lycan_brain.last_slot)
-			target_client.prefs.safe_transfer_prefs_to_with_damage(human_owner)
+	var/client/target_client = preference_owner?.resolve()
+	var/datum/preferences/preferences = target_client?.prefs
+	var/restored_profile = FALSE
+	if(preferences && initial_character_slot)
+		var/previous_slot = preferences.default_slot
+		if(preferences.load_character(initial_character_slot) && preferences.read_preference(/datum/preference/choiced/species) == initial_dna.species.type)
+			preferences.safe_transfer_prefs_to_with_damage(human_owner)
 			SSquirks.OverrideQuirks(human_owner, target_client, spawn_items = FALSE)
-			human_owner.dna.update_dna_identity()
-	else
-		human_owner.set_species(initial_species, TRUE, TRUE, FALSE)
+			restored_profile = TRUE
+		if(preferences.default_slot != previous_slot)
+			preferences.load_character(previous_slot)
+	if(!restored_profile)
+		var/previous_visual_only_organs = human_owner.visual_only_organs
+		human_owner.visual_only_organs = TRUE
+		initial_dna.copy_dna(human_owner.dna, COPY_DNA_SPECIES)
+		human_owner.visual_only_organs = previous_visual_only_organs
+		human_owner.updateappearance(mutcolor_update = TRUE)
+	human_owner.real_name = initial_dna.real_name
+	human_owner.name = human_owner.get_visible_name()
+	human_owner.dna.update_dna_identity()
 
 	if(size_before_transformation)
 		human_owner.update_size(size_before_transformation)
 	REMOVE_TRAIT(human_owner, TRAIT_BEAST_FORM, SPECIES_TRAIT)
 	playsound(human_owner, lycan_brain.to_human_sfx, 50)
+
+/datum/status_effect/beast_form/Destroy()
+	. = ..()
+	QDEL_NULL(initial_dna)
 
 /datum/status_effect/beast_form/tick(seconds_between_ticks)
 	. = ..()
