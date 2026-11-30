@@ -11,10 +11,13 @@
 
 /obj/structure/closet/crate/necropolis/tendril
 	desc = "It's watching you closely."
+	requires_skeleton_key = FALSE
 
 /obj/structure/closet/crate/necropolis/tendril/PopulateContents()
-	new loot_to_spawn(src)
+	if(spawned_loot)
+		return
 	spawned_loot = TRUE
+	new loot_to_spawn(src)
 
 /datum/orderable_item/mining/skeleton_key
 	purchase_path = null
