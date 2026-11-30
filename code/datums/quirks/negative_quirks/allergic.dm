@@ -28,6 +28,10 @@ GLOBAL_LIST_INIT(allergy_reagent_blacklist, typecacheof(list(
 	// Bubber Edit End
 )))
 
+/mob/living/carbon/human
+	/// The medicines this body was assigned when it first acquired the allergy quirk.
+	var/list/assigned_medicine_allergies
+
 /datum/quirk/item_quirk/allergic
 	name = "Extreme Medicine Allergy"
 	desc = "Ever since you were a kid, you've been allergic to certain chemicals..."
@@ -45,11 +49,15 @@ GLOBAL_LIST_INIT(allergy_reagent_blacklist, typecacheof(list(
 	var/allergy_string
 
 /datum/quirk/item_quirk/allergic/add(client/client_source)
-	var/list/chem_list = valid_subtypesof(/datum/reagent/medicine) - GLOB.allergy_reagent_blacklist
+	var/mob/living/carbon/human/human_holder = quirk_holder
+	if(!length(human_holder.assigned_medicine_allergies))
+		var/list/chem_list = valid_subtypesof(/datum/reagent/medicine) - GLOB.allergy_reagent_blacklist
+		human_holder.assigned_medicine_allergies = list()
+		for(var/i in 1 to min(6, length(chem_list)))
+			human_holder.assigned_medicine_allergies += pick_n_take(chem_list)
+	allergies = human_holder.assigned_medicine_allergies.Copy()
 	var/list/allergy_chem_names = list()
-	for(var/i in 0 to 5)
-		var/datum/reagent/medicine/chem_type = pick_n_take(chem_list)
-		allergies += chem_type
+	for(var/datum/reagent/medicine/chem_type as anything in allergies)
 		allergy_chem_names += lang_reverse_text(initial(chem_type.name)) // ZH EDIT CHANGE - i18n - ORIGINAL: allergy_chem_names += initial(chem_type.name)
 
 	// ZH EDIT ADDITION START - i18n
@@ -68,6 +76,12 @@ GLOBAL_LIST_INIT(allergy_reagent_blacklist, typecacheof(list(
 
 /datum/quirk/item_quirk/allergic/remove()
 	UnregisterSignal(quirk_holder, COMSIG_MOB_REAGENT_TICK)
+
+/datum/quirk/item_quirk/allergic/remove_from_current_holder(quirk_transfer = FALSE)
+	var/mob/living/carbon/human/human_holder = quirk_holder
+	if(!quirk_transfer && istype(human_holder))
+		human_holder.assigned_medicine_allergies = null
+	return ..()
 
 /datum/quirk/item_quirk/allergic/post_add()
 	quirk_holder.add_mob_memory(/datum/memory/key/quirk_allergy, allergy_string = allergy_string)

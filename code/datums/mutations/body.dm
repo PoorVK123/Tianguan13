@@ -308,13 +308,14 @@
 	var/glow_range = 2.5
 	var/glow_color
 	var/obj/effect/dummy/lighting_obj/moblight/glow
+	var/glow_type = /obj/effect/dummy/lighting_obj/moblight
 
 /datum/mutation/glow/on_acquiring(mob/living/carbon/human/owner)
 	. = ..()
 	if(!.)
 		return
 	glow_color = get_glow_color()
-	glow = owner.mob_light()
+	glow = owner.mob_light(light_type = glow_type)
 
 // Override modify here without a parent call, because we don't actually give an action.
 /datum/mutation/glow/setup()
@@ -341,9 +342,11 @@
 	instability = POSITIVE_INSTABILITY_MINOR
 	locked = TRUE
 	glow_power = -1.5
+	glow_type = /obj/effect/dummy/lighting_obj/moblight/anti_glow
 
-/datum/mutation/glow/anti/get_glow_color()
-	return COLOR_BLACK
+/datum/mutation/glow/anti/setup()
+	if(glow)
+		glow.set_light(glow_range * GET_MUTATION_POWER(src), glow_power, COLOR_WHITE)
 
 /datum/mutation/strong
 	name = "Strength"

@@ -78,14 +78,15 @@
 
 /obj/item/umbrella/proc/on_transform(obj/item/source, mob/user, active)
 	SIGNAL_HANDLER
-	inhand_icon_state = active ? on_inhand_icon_state : inhand_icon_state
 	open = active
+	inhand_icon_state = active ? on_inhand_icon_state : initial(inhand_icon_state)
+	update_inhand_icon()
 	if(user)
 		balloon_alert(user, active ? "opened" : "closed")
-	if(active)
-		ADD_TRAIT(user, TRAIT_SHADED, REF(src))
-	else
-		REMOVE_TRAIT(user, TRAIT_SHADED, REF(src))
+		if(active)
+			ADD_TRAIT(user, TRAIT_SHADED, REF(src))
+		else
+			REMOVE_TRAIT(user, TRAIT_SHADED, REF(src))
 	playsound(src, on_sound, 50, TRUE)
 	return COMPONENT_NO_DEFAULT_MESSAGE
 

@@ -463,7 +463,7 @@
 /obj/machinery/camera/preset/tarkon/directional/north{
 	c_tag = "Xenobiology - Cytology Cell";
 	name = "xenobiology camera";
-	network = list("tarkon","xeno","rd")
+	network = list("tarkon")
 	},
 /obj/structure/alien/egg/burst,
 /turf/open/floor/iron/dark/textured_corner{
@@ -5374,7 +5374,7 @@
 /obj/machinery/camera/preset/tarkon/directional/north{
 	c_tag = "Xenobiology - Cytology Desk";
 	name = "xenobiology camera";
-	network = list("tarkon","xeno","rd")
+	network = list("tarkon")
 	},
 /obj/effect/turf_decal/tile/neutral/half/contrasted{
 	dir = 1

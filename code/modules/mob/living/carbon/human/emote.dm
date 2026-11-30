@@ -193,11 +193,10 @@
 		oranges_accessory.start_wag(user)
 
 /datum/emote/living/carbon/human/wag/select_message_type(mob/user, intentional)
-	. = ..()
 	var/obj/item/organ/tail/oranges_accessory = user.get_organ_slot(ORGAN_SLOT_EXTERNAL_TAIL)
-	if(oranges_accessory.wag_flags & WAG_WAGGING)
-		. = "stops wagging"
-	. += LANG("datum.0103294490a9c6fb", list(user.p_their()))
+	if(oranges_accessory?.wag_flags & WAG_WAGGING)
+		return LANG("datum.tail_wag_stop", list(user.p_their()))
+	return LANG("datum.tail_wag_start", list(user.p_their()))
 
 /datum/emote/living/carbon/human/wag/can_run_emote(mob/user, status_check, intentional, params)
 	var/obj/item/organ/tail/tail = user.get_organ_slot(ORGAN_SLOT_EXTERNAL_TAIL)

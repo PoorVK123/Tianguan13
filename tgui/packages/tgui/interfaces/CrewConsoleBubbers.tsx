@@ -323,7 +323,7 @@ const CrewTableEntry = (props: CrewTableEntryProps) => {
           <Button
             onClick={() =>
               act('select_person', {
-                name: name,
+                ref: sensor_data.ref,
               })
             }
           >

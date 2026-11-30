@@ -162,6 +162,7 @@
 	crate_name = "ration delivery crate"
 	access = list()
 	crate_type = /obj/structure/closet/crate/cardboard
+	handle_with_care = FALSE
 
 /datum/supply_pack/custom/ration_pack/New(purchaser, cost, list/contains)
 	. = ..()

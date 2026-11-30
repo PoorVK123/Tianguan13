@@ -15,7 +15,7 @@
 
 	var/list/present_quirks = list()
 	for(var/datum/quirk/quirk in user.quirks)
-		present_quirks[quirk.name] = TRUE
+		present_quirks[initial(quirk.name)] = TRUE
 		quirk.cleanup = FALSE
 		quirk.remove_from_current_holder(TRUE)
 

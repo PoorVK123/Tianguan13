@@ -82,6 +82,10 @@
 	QDEL_NULL(owner_backseat)
 	..()
 
+/// The player whose preferences belong to this body, including when the other personality is in control.
+/datum/brain_trauma/severe/split_personality/proc/get_original_client()
+	return current_controller == OWNER ? owner?.client : owner_backseat?.client
+
 
 /datum/brain_trauma/severe/split_personality/proc/switch_personalities(reset_to_owner = FALSE)
 	if(QDELETED(owner) || QDELETED(stranger_backseat) || QDELETED(owner_backseat))

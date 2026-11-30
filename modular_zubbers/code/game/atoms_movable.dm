@@ -12,4 +12,4 @@
 	if(!blooper)
 		return
 	var/list/listeners = get_hearers_in_view(range, source)
-	blooper.play_bloop(source, listeners, message, range, BLOOPER_TRANSMIT_VOLUME, blooper_speed, blooper_pitch, blooper_pitch_range)
+	blooper.play_bloop(source, listeners, message, range, BLOOPER_TRANSMIT_VOLUME, blooper_speed, blooper_pitch, blooper_pitch_range, tts_pending = can_send_speech_tts(message_mods))
