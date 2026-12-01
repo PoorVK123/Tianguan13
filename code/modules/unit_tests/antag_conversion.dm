@@ -23,6 +23,7 @@
 	TEST_ASSERT(!IS_REVOLUTIONARY(peasant), "Peasant gained revolution antag datum from being AOE flashed, which is not intended.")
 	leader.next_move = 0
 	leader.next_click = 0
+	COOLDOWN_RESET(leader, handheld_flash_cooldown) // Test the next attempt after the flash is ready again.
 
 	// Fail state again
 	var/obj/item/clothing/glasses = allocate(/obj/item/clothing/glasses/sunglasses)
@@ -32,6 +33,7 @@
 	qdel(glasses)
 	leader.next_move = 0
 	leader.next_click = 0
+	COOLDOWN_RESET(leader, handheld_flash_cooldown) // Test the next attempt after the flash is ready again.
 
 	// Success state
 	leader.ClickOn(peasant)

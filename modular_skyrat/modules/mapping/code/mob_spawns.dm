@@ -497,6 +497,18 @@
 //ITEMS//
 /obj/item/radio/headset/cybersun
 	keyslot = new /obj/item/encryptionkey/headset_syndicate/cybersun
+	// TIANGUAN EDIT - Feedback #41: keep the default transmitter on the ship's private channel.
+	freerange = TRUE
+	freqlock = RADIO_FREQENCY_LOCKED
+	keylock = RADIO_KEYSLOT_LOCKED
+
+/obj/item/radio/headset/cybersun/Initialize(mapload)
+	. = ..()
+	set_frequency(FREQ_CYBERSUN)
+
+/obj/item/radio/headset/cybersun/examine(mob/user)
+	. = ..()
+	. += span_notice("这副耳机的默认频率锁定为赛博阳，使用分号发言即可接入舰内频道。")
 
 /obj/item/radio/headset/cybersun/captain
 	name = "cybersun captain headset"

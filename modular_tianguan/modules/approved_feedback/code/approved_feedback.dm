@@ -1,0 +1,84 @@
+/mob/living
+	COOLDOWN_DECLARE(handheld_flash_cooldown)
+	COOLDOWN_DECLARE(warden_kaza_ruk_cooldown)
+
+/datum/martial_art/kaza_ruk/warden
+	special_move_cooldown = 5 SECONDS
+
+/datum/martial_art/kaza_ruk/warden/low_sweep(mob/living/attacker, mob/living/defender)
+	// A fresh sweep cannot refresh the existing knockdown before it expires.
+	if(defender.IsKnockdown())
+		return MARTIAL_ATTACK_INVALID
+	return ..()
+
+/datum/action/cooldown/hemophage/master_of_the_house
+	name = "屋主"
+	desc = "重新掌控呼吸。你将需要空气，耐力上限减半且移动减慢。正常呼吸时可逐渐恢复血量，最高至肿瘤容量的六成。"
+	cooldown_time = 2 SECONDS
+	background_icon = 'modular_zubbers/icons/mob/actions/bloodsucker.dmi'
+	background_icon_state = "vamp_power_off"
+	active_background_icon_state = "vamp_power_on"
+
+/datum/action/cooldown/hemophage/master_of_the_house/Activate(atom/action_target)
+	var/obj/item/organ/heart/hemophage/tumor = target
+	var/mob/living/carbon/human/hemophage = owner
+	if(!istype(tumor) || !istype(hemophage) || tumor.owner != hemophage)
+		return FALSE
+	if(tumor.is_dormant)
+		hemophage.balloon_alert(hemophage, "请先结束休眠")
+		return FALSE
+	if(hemophage.has_status_effect(/datum/status_effect/hemophage_master_of_the_house))
+		hemophage.remove_status_effect(/datum/status_effect/hemophage_master_of_the_house)
+		hemophage.balloon_alert(hemophage, "已退出屋主状态")
+	else
+		hemophage.apply_status_effect(/datum/status_effect/hemophage_master_of_the_house)
+		hemophage.balloon_alert(hemophage, "已进入屋主状态")
+	StartCooldown()
+	return TRUE
+
+/datum/status_effect/hemophage_master_of_the_house
+	id = "hemophage_master_of_the_house"
+	duration = STATUS_EFFECT_PERMANENT
+	tick_interval = STATUS_EFFECT_NO_TICK
+	status_type = STATUS_EFFECT_UNIQUE
+	alert_type = null
+	/// Whether the hemophagia quirk supplied breathing immunity when this effect began.
+	var/restore_quirk_breathing_immunity = FALSE
+
+/datum/status_effect/hemophage_master_of_the_house/on_apply()
+	if(!ishuman(owner))
+		return FALSE
+	var/mob/living/carbon/human/hemophage = owner
+	restore_quirk_breathing_immunity = HAS_TRAIT_FROM(hemophage, TRAIT_NOBREATH, QUIRK_TRAIT)
+	if(restore_quirk_breathing_immunity)
+		REMOVE_TRAIT(hemophage, TRAIT_NOBREATH, QUIRK_TRAIT)
+	hemophage.failed_last_breath = TRUE
+	hemophage.max_stamina *= 0.5
+	hemophage.set_stamina_loss(hemophage.get_stamina_loss() * 0.5, forced = TRUE)
+	hemophage.add_movespeed_modifier(/datum/movespeed_modifier/hemophage_master_of_the_house)
+	return TRUE
+
+/datum/status_effect/hemophage_master_of_the_house/on_remove()
+	if(QDELETED(owner))
+		return
+	var/mob/living/carbon/human/hemophage = owner
+	hemophage.remove_movespeed_modifier(/datum/movespeed_modifier/hemophage_master_of_the_house)
+	hemophage.max_stamina *= 2
+	hemophage.set_stamina_loss(hemophage.get_stamina_loss() * 2, forced = TRUE)
+	if(restore_quirk_breathing_immunity && hemophage.has_quirk(/datum/quirk/hemophage))
+		ADD_TRAIT(hemophage, TRAIT_NOBREATH, QUIRK_TRAIT)
+
+/datum/movespeed_modifier/hemophage_master_of_the_house
+	blacklisted_movetypes = FLYING | FLOATING
+	multiplicative_slowdown = 0.75
+
+/obj/item/flatpacked_machine/organics_ration_printer/smartfridge
+	name = "智能冰箱有机打印机安装包"
+	type_to_deploy = /obj/machinery/biogenerator/lizard_gas_smartfridge
+
+/datum/supply_pack/service/smartfridge_organic_fabricator
+	name = "智能冰箱有机打印机安装箱"
+	desc = "内含一套智能冰箱有机打印机安装包，展开后可用生物质制备厨房食材。"
+	cost = CARGO_CRATE_VALUE * 1.5
+	contains = list(/obj/item/flatpacked_machine/organics_ration_printer/smartfridge)
+	crate_name = "智能冰箱有机打印机安装箱"

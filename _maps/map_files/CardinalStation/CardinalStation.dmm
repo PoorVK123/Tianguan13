@@ -22483,7 +22483,7 @@
 /area/station/engineering/atmos/hfr_room)
 "eXO" = (
 /obj/machinery/light_switch/directional/east,
-/obj/machinery/hydroponics/soil,
+/obj/machinery/hydroponics/constructable,
 /obj/effect/landmark/start/hangover,
 /obj/machinery/light/directional/east,
 /turf/open/floor/grass,
@@ -25787,7 +25787,7 @@
 /turf/open/floor/vault/rock,
 /area/station/science/ordnance)
 "fKo" = (
-/obj/machinery/hydroponics/soil,
+/obj/machinery/hydroponics/constructable,
 /mob/living/basic/butterfly,
 /turf/open/floor/grass,
 /area/station/service/hydroponics/park)
@@ -52465,7 +52465,7 @@
 	},
 /area/station/security/brig/entrance)
 "lCI" = (
-/obj/machinery/hydroponics/soil,
+/obj/machinery/hydroponics/constructable,
 /obj/machinery/camera/directional/east{
 	c_tag = "Park - Starboard"
 	},
@@ -52490,7 +52490,7 @@
 /turf/open/floor/catwalk_floor/iron_dark,
 /area/station/cargo/bitrunning/den)
 "lCZ" = (
-/obj/machinery/hydroponics/soil,
+/obj/machinery/hydroponics/constructable,
 /turf/open/floor/grass,
 /area/station/service/hydroponics/park)
 "lDa" = (
@@ -106259,7 +106259,7 @@
 /turf/open/floor/engine/plasma,
 /area/station/engineering/atmos)
 "xod" = (
-/obj/machinery/hydroponics/soil,
+/obj/machinery/hydroponics/constructable,
 /obj/effect/turf_decal/weather/sand{
 	dir = 8
 	},

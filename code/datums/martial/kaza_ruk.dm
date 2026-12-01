@@ -4,6 +4,8 @@
 	id = MARTIALART_KAZA_RUK
 	grab_damage_modifier = 5
 	grab_escape_chance_modifier = -10
+	/// Shared timer for special moves. Only the warden's reinforced gloves use it.
+	var/special_move_cooldown = 0
 	VAR_PRIVATE/datum/action/neck_chop/neckchop
 	VAR_PRIVATE/datum/action/low_sweep/lowsweep
 	VAR_PRIVATE/datum/action/lung_punch/lungpunch
@@ -107,20 +109,26 @@
 	return ..()
 
 /datum/martial_art/kaza_ruk/proc/check_streak(mob/living/attacker, mob/living/defender)
+	// TIANGUAN EDIT - Feedback #95: lock all three moves after a successful strike.
+	if(special_move_cooldown && streak && !COOLDOWN_FINISHED(attacker, warden_kaza_ruk_cooldown))
+		attacker.balloon_alert(attacker, "卡扎·鲁克招式冷却中")
+		return TRUE
+	var/result
 	switch(streak)
 		if("neck_chop")
 			streak = ""
-			neck_chop(attacker, defender)
-			return TRUE
+			result = neck_chop(attacker, defender)
 		if("low_sweep")
 			streak = ""
-			low_sweep(attacker, defender)
-			return TRUE
-		if("quick_choke")//is actually lung punch
+			result = low_sweep(attacker, defender)
+		if("quick_choke") // Lung punch
 			streak = ""
-			quick_choke(attacker, defender)
-			return TRUE
-	return FALSE
+			result = quick_choke(attacker, defender)
+		else
+			return FALSE
+	if(special_move_cooldown && result == MARTIAL_ATTACK_SUCCESS)
+		COOLDOWN_START(attacker, warden_kaza_ruk_cooldown, special_move_cooldown)
+	return TRUE
 
 /datum/martial_art/kaza_ruk/proc/low_sweep(mob/living/attacker, mob/living/defender)
 	if(IS_UNCONSCIOUS_OR_CRIT(defender) || defender.IsParalyzed())
@@ -267,10 +275,11 @@
 /obj/item/clothing/gloves/kaza_ruk
 	abstract_type = /obj/item/clothing/gloves/kaza_ruk
 	clothing_traits = list(TRAIT_FAST_CUFFING)
+	var/granted_style = /datum/martial_art/kaza_ruk // TIANGUAN EDIT - Feedback #95
 
 /obj/item/clothing/gloves/kaza_ruk/Initialize(mapload)
 	. = ..()
-	AddComponent(/datum/component/martial_art_giver, /datum/martial_art/kaza_ruk)
+	AddComponent(/datum/component/martial_art_giver, granted_style) // TIANGUAN EDIT - Feedback #95
 
 /datum/atom_skin/kaza_ruk
 	abstract_type = /datum/atom_skin/kaza_ruk

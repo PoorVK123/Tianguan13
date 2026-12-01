@@ -46474,7 +46474,7 @@
 /turf/open/floor/iron/dark,
 /area/station/science/ordnance)
 "oQe" = (
-/obj/machinery/hydroponics/soil,
+/obj/machinery/hydroponics/constructable,
 /turf/open/floor/grass,
 /area/station/service/hydroponics/garden)
 "oQg" = (

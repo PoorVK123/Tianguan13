@@ -11404,6 +11404,7 @@
 #include "modular_tianguan\modules\ocean_pubby\code\turfs.dm"
 #include "modular_tianguan\modules\star_jobs\code\star_jobs.dm"
 #include "modular_tianguan\modules\body_morpher\code\body_morpher.dm"
+#include "modular_tianguan\modules\approved_feedback\code\approved_feedback.dm"
 #include "modular_tianguan\modules\persistence_minebot\code\persistence_minebot.dm"
 #include "modular_tianguan\modules\paper_stains\code\paper_stains.dm"
 #include "modular_tianguan\modules\body_markings\code\body_markings.dm"

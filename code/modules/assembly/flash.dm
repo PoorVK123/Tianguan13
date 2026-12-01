@@ -92,7 +92,7 @@
 
 //BYPASS CHECKS ALSO PREVENTS BURNOUT!
 /obj/item/assembly/flash/proc/AOE_flash(bypass_checks = FALSE, range = 3, confusion_duration = 5 SECONDS, mob/user)
-	if(!bypass_checks && !try_use_flash())
+	if(!bypass_checks && !try_use_flash(handheld_user = user)) // TIANGUAN EDIT - Feedback #66
 		return FALSE
 	var/list/mob/targets = get_flash_targets(get_turf(src), range, FALSE)
 	if(user)
@@ -112,9 +112,17 @@
 	else
 		return typecache_filter_list(target_loc.get_all_contents(), GLOB.typecache_living)
 
-/obj/item/assembly/flash/proc/try_use_flash(mob/user = null)
+/obj/item/assembly/flash/proc/try_use_flash(mob/user = null, mob/handheld_user = user)
 	if(burnt_out || (world.time < last_trigger + cooldown))
 		return FALSE
+	// TIANGUAN EDIT ADDITION START - Feedback #66
+	var/mob/living/operator = handheld_user
+	if(istype(operator) && !holder && (type == /obj/item/assembly/flash || istype(src, /obj/item/assembly/flash/handheld)))
+		if(!COOLDOWN_FINISHED(operator, handheld_flash_cooldown))
+			operator.balloon_alert(operator, "闪光器冷却中")
+			return FALSE
+		COOLDOWN_START(operator, handheld_flash_cooldown, 6 SECONDS)
+	// TIANGUAN EDIT ADDITION END
 	last_trigger = world.time
 	playsound(src, 'sound/items/weapons/flash.ogg', 100, TRUE)
 	set_light_on(TRUE)

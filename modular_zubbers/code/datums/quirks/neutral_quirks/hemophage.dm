@@ -82,6 +82,7 @@
 	if(QDELETED(quirk_holder))
 		return
 
+	quirk_holder.remove_status_effect(/datum/status_effect/hemophage_master_of_the_house) // TIANGUAN EDIT - Feedback #50
 	quirk_holder.remove_traits(list(
 		TRAIT_DRINKS_BLOOD,
 		TRAIT_NOHUNGER,

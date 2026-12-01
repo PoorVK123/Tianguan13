@@ -34,6 +34,10 @@
 	if(!tumor || !istype(tumor)) // This shouldn't happen, but you can never be too careful.
 		return
 
+	if(owner.has_status_effect(/datum/status_effect/hemophage_master_of_the_house)) // TIANGUAN EDIT - Feedback #50
+		owner.balloon_alert(owner, "请先退出屋主状态")
+		return FALSE
+
 	owner.balloon_alert(owner, LANG("datum.c3b43a81ef42b93e", list(tumor.is_dormant ? "leaving" : "entering")))
 
 	if(!do_after(owner, 3 SECONDS))
@@ -42,6 +46,11 @@
 
 	to_chat(owner, span_notice("[tumor.is_dormant ? DORMANT_STATE_END_MESSAGE : DORMANT_STATE_START_MESSAGE]"))
 
+	// TIANGUAN EDIT ADDITION START - Feedback #50
+	if(owner.has_status_effect(/datum/status_effect/hemophage_master_of_the_house))
+		owner.balloon_alert(owner, "请先退出屋主状态")
+		return FALSE
+	// TIANGUAN EDIT ADDITION END
 	StartCooldown()
 
 	tumor.toggle_dormant_state()

@@ -17392,7 +17392,7 @@
 /turf/open/floor/grass,
 /area/station/service/hydroponics/garden/monastery)
 "cgm" = (
-/obj/machinery/hydroponics/soil,
+/obj/machinery/hydroponics/constructable,
 /obj/item/seeds/watermelon/holy,
 /turf/open/floor/grass,
 /area/station/service/hydroponics/garden/monastery)
@@ -17459,7 +17459,7 @@
 /turf/open/floor/grass,
 /area/station/service/hydroponics/garden/monastery)
 "cgK" = (
-/obj/machinery/hydroponics/soil,
+/obj/machinery/hydroponics/constructable,
 /obj/item/seeds/sugarcane,
 /turf/open/floor/grass,
 /area/station/service/hydroponics/garden/monastery)
@@ -17601,7 +17601,7 @@
 /turf/open/floor/iron,
 /area/station/service/chapel/storage)
 "chG" = (
-/obj/machinery/hydroponics/soil,
+/obj/machinery/hydroponics/constructable,
 /obj/item/seeds/wheat,
 /turf/open/floor/grass,
 /area/station/service/hydroponics/garden/monastery)
@@ -17805,7 +17805,7 @@
 /turf/open/floor/grass,
 /area/station/service/hydroponics/garden/monastery)
 "ciT" = (
-/obj/machinery/hydroponics/soil,
+/obj/machinery/hydroponics/constructable,
 /obj/item/seeds/harebell,
 /turf/open/floor/grass,
 /area/station/service/hydroponics/garden/monastery)
@@ -19332,7 +19332,7 @@
 /turf/open/floor/grass,
 /area/station/service/hydroponics/garden/monastery)
 "cup" = (
-/obj/machinery/hydroponics/soil,
+/obj/machinery/hydroponics/constructable,
 /obj/machinery/light/small/directional/north,
 /obj/item/seeds/watermelon/holy,
 /obj/machinery/power/apc/auto_name/directional/north,
@@ -19398,7 +19398,7 @@
 /turf/open/floor/grass,
 /area/station/service/hydroponics/garden/monastery)
 "cuE" = (
-/obj/machinery/hydroponics/soil,
+/obj/machinery/hydroponics/constructable,
 /obj/item/seeds/carrot,
 /turf/open/floor/grass,
 /area/station/service/hydroponics/garden/monastery)
@@ -19434,7 +19434,7 @@
 /turf/open/floor/grass,
 /area/station/service/hydroponics/garden/monastery)
 "cuO" = (
-/obj/machinery/hydroponics/soil,
+/obj/machinery/hydroponics/constructable,
 /obj/item/seeds/sugarcane,
 /obj/machinery/light/small/directional/east,
 /turf/open/floor/grass,
@@ -19510,7 +19510,7 @@
 /turf/open/floor/grass,
 /area/station/service/hydroponics/garden/monastery)
 "cvh" = (
-/obj/machinery/hydroponics/soil,
+/obj/machinery/hydroponics/constructable,
 /obj/item/seeds/poppy,
 /turf/open/floor/grass,
 /area/station/service/hydroponics/garden/monastery)
@@ -33488,7 +33488,7 @@
 /turf/open/floor/iron,
 /area/station/security/brig)
 "iEn" = (
-/obj/machinery/hydroponics/soil,
+/obj/machinery/hydroponics/constructable,
 /obj/item/seeds/wheat,
 /obj/machinery/light/small/directional/west,
 /obj/machinery/light_switch/directional/west,
@@ -57424,7 +57424,7 @@
 /turf/open/floor/engine,
 /area/station/engineering/supermatter/room)
 "sWt" = (
-/obj/machinery/hydroponics/soil,
+/obj/machinery/hydroponics/constructable,
 /obj/machinery/light/small/directional/south,
 /obj/item/seeds/poppy,
 /obj/item/radio/intercom/directional/south,

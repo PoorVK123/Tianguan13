@@ -3,6 +3,7 @@
 	desc = "These gloves seem to guide you through a non-lizardperson friendly variant of the Tiziran martial art, Kaza Ruk. \
 		Reinforced bracing helps keep the wearer planted during close-quarters scuffles."
 	clothing_traits = list(TRAIT_FAST_CUFFING, TRAIT_BRAWLING_KNOCKDOWN_BLOCKED, TRAIT_NO_STAGGER, TRAIT_NO_THROW_HITPUSH)
+	granted_style = /datum/martial_art/kaza_ruk/warden // TIANGUAN EDIT - Feedback #95
 
 /obj/item/gun/energy/laser/scatter/shotty/warden
 	name = "warden's disabler shotgun"

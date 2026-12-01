@@ -17637,11 +17637,11 @@
 /area/station/maintenance/aft/greater)
 "cGb" = (
 /obj/machinery/firealarm/directional/west,
-/obj/machinery/hydroponics/soil/rich,
+/obj/machinery/hydroponics/constructable,
 /turf/open/floor/grass,
 /area/station/service/hydroponics/garden)
 "cGc" = (
-/obj/machinery/hydroponics/soil/rich,
+/obj/machinery/hydroponics/constructable,
 /turf/open/floor/grass,
 /area/station/service/hydroponics/garden)
 "cGf" = (
@@ -117526,7 +117526,7 @@
 "rpI" = (
 /obj/machinery/status_display/evac/directional/east,
 /obj/machinery/light/directional/east,
-/obj/machinery/hydroponics/soil/rich,
+/obj/machinery/hydroponics/constructable,
 /turf/open/floor/grass,
 /area/station/service/hydroponics/garden)
 "rpO" = (
@@ -118271,7 +118271,7 @@
 /area/station/maintenance/starboard/fore)
 "rvl" = (
 /obj/machinery/light_switch/directional/east,
-/obj/machinery/hydroponics/soil/rich,
+/obj/machinery/hydroponics/constructable,
 /turf/open/floor/grass,
 /area/station/service/hydroponics/garden)
 "rvq" = (

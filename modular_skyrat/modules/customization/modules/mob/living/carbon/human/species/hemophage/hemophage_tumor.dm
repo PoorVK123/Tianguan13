@@ -19,7 +19,10 @@
 	icon_state = "tumor-on"
 	base_icon_state = "tumor"
 	desc = "This pulsating organ nearly resembles a normal heart, but it's been twisted beyond any human appearance, having turned to the color of coal. The way it barely fits where the original organ was sends shivers down your spine... <i>The fact that it's what keeps them alive makes it all the more terrifying.</i>"
-	actions_types = list(/datum/action/cooldown/hemophage/toggle_dormant_state)
+	actions_types = list(
+		/datum/action/cooldown/hemophage/toggle_dormant_state,
+		/datum/action/cooldown/hemophage/master_of_the_house, // TIANGUAN EDIT - Feedback #50
+	)
 	/// Are we currently dormant? Defaults to PULSATING_TUMOR_ACTIVE (so FALSE).
 	var/is_dormant = PULSATING_TUMOR_ACTIVE
 	/// What is the current rate (per second) at which the tumor is consuming blood?
@@ -42,6 +45,7 @@
 
 
 /obj/item/organ/heart/hemophage/on_mob_remove(mob/living/carbon/tumorless, special = FALSE, movement_flags)
+	tumorless.remove_status_effect(/datum/status_effect/hemophage_master_of_the_house) // TIANGUAN EDIT - Feedback #50
 	. = ..()
 
 	SEND_SIGNAL(tumorless, COMSIG_PULSATING_TUMOR_REMOVED, tumorless)
@@ -79,6 +83,11 @@
 	else
 		owner.remove_status_effect(/datum/status_effect/blood_regen_active)
 
+	// TIANGUAN EDIT ADDITION START - Feedback #50
+	if(owner.has_status_effect(/datum/status_effect/hemophage_master_of_the_house) && !owner.failed_last_breath && !HAS_TRAIT(owner, TRAIT_NOBREATH) && owner.get_organ_slot(ORGAN_SLOT_LUNGS))
+		owner.adjust_blood_volume(0.5 * seconds_per_tick, maximum = max_blood_capacity * 0.6)
+		return
+	// TIANGUAN EDIT ADDITION END
 	if(in_closet(owner)) // No regular bloodloss if you're in a closet
 		return
 

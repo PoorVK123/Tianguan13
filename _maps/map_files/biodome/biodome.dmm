@@ -1996,7 +1996,7 @@
 /turf/closed/wall,
 /area/station/maintenance/starboard/lesser)
 "aMB" = (
-/obj/machinery/hydroponics/soil,
+/obj/machinery/hydroponics/constructable,
 /turf/open/floor/grass,
 /area/station/service/hydroponics/garden)
 "aMC" = (
@@ -3527,7 +3527,7 @@
 /turf/open/floor/iron/dark,
 /area/station/security/execution/education)
 "bpl" = (
-/obj/machinery/hydroponics/soil,
+/obj/machinery/hydroponics/constructable,
 /obj/structure/railing/wooden_fencing,
 /turf/open/floor/grass,
 /area/station/service/hydroponics/garden)
@@ -19277,7 +19277,7 @@
 /turf/open/space/openspace,
 /area/space)
 "gPI" = (
-/obj/machinery/hydroponics/soil/rich,
+/obj/machinery/hydroponics/constructable,
 /turf/open/floor/grass,
 /area/station/service/hydroponics/garden)
 "gPN" = (
@@ -31355,7 +31355,7 @@
 /turf/open/floor/wood/large,
 /area/station/cargo/miningdock)
 "kXt" = (
-/obj/machinery/hydroponics/soil,
+/obj/machinery/hydroponics/constructable,
 /obj/structure/railing/wooden_fencing{
 	dir = 4
 	},
@@ -32447,7 +32447,7 @@
 /area/station/maintenance/disposal/incinerator)
 "lqH" = (
 /obj/structure/railing/wooden_fencing,
-/obj/machinery/hydroponics/soil/soilbin,
+/obj/machinery/hydroponics/constructable,
 /turf/open/floor/stone,
 /area/station/service/hydroponics/garden)
 "lqI" = (
@@ -53948,7 +53948,7 @@
 /turf/open/floor/wood,
 /area/station/command/bridge)
 "sCy" = (
-/obj/machinery/hydroponics/soil/soilbin,
+/obj/machinery/hydroponics/constructable,
 /turf/open/floor/stone,
 /area/station/service/hydroponics/garden)
 "sCM" = (
