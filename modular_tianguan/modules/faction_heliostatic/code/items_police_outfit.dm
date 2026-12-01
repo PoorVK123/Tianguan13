@@ -17,7 +17,10 @@
 	name = "coalition police skirt outfit"
 	desc = "Fancy blue durathread shirt and a cotton-blend pencil skirt. A time-tested design first employed by the HC police's \
 		precursor organisation, Rim-world Colonial Militia, now utilised by them as a tribute."
+	icon = 'modular_tianguan/modules/faction_heliostatic/assets/modules/food_replicator/icons/clothing.dmi'
+	worn_icon = 'modular_tianguan/modules/faction_heliostatic/assets/modules/food_replicator/icons/clothing_worn.dmi'
 	icon_state = "under_police_skirt"
+	supports_variations_flags = CLOTHING_DIGITIGRADE_VARIATION_NO_NEW_ICON
 	can_adjust = TRUE
 	female_sprite_flags = FEMALE_UNIFORM_TOP_ONLY
 

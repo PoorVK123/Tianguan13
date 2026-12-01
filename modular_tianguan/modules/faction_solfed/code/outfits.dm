@@ -79,6 +79,7 @@
 
 /datum/outfit/solfed/grand_espatier/engineer
 	name = "SolFed Espatier Engineer (GRAND RESPONSE)"
+	back = /obj/item/storage/backpack/industrial/frontier_colonist/military_grade_backpack
 	head = /obj/item/clothing/head/helmet/solfed/mk2/engineer
 	belt = /obj/item/storage/belt/utility/full/powertools
 	mask = /obj/item/clothing/mask/gas/welding/up
@@ -121,6 +122,7 @@
 
 /datum/outfit/solfed/grand_espatier/squadleader
 	name = "SolFed Espatier Squad Leader (GRAND RESPONSE)"
+	back = /obj/item/storage/backpack/industrial/frontier_colonist/military_grade_backpack
 	head = /obj/item/clothing/head/helmet/solfed/mk2/squadlead
 	ears = /obj/item/radio/headset/headset_solfed/espatier/squadleader
 
@@ -174,6 +176,7 @@
 
 /datum/outfit/solfed/espatier/engineer
 	name = "SolFed Espatier Engineer"
+	back = /obj/item/storage/backpack/industrial/frontier_colonist/military_grade_backpack
 	head = /obj/item/clothing/head/helmet/solfed/engineer
 	belt = /obj/item/storage/belt/utility/full/powertools
 	mask = /obj/item/clothing/mask/gas/welding/up
@@ -216,6 +219,7 @@
 
 /datum/outfit/solfed/espatier/squadleader
 	name = "SolFed Espatier Squad Leader"
+	back = /obj/item/storage/backpack/industrial/frontier_colonist/military_grade_backpack
 	head = /obj/item/clothing/head/helmet/solfed/squadlead
 	ears = /obj/item/radio/headset/headset_solfed/espatier/squadleader
 

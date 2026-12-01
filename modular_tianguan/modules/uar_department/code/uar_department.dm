@@ -31,6 +31,7 @@
 	outfit = /datum/outfit/job/uar_inspector
 
 	display_order = JOB_DISPLAY_ORDER_UAR_INSPECTOR
+	tgui_icon = FA_ICON_MAGNIFYING_GLASS
 	department_for_prefs = /datum/job_department/uar
 	departments_list = list(
 		/datum/job_department/uar,
