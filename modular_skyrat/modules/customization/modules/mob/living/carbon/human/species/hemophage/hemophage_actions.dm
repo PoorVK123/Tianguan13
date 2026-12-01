@@ -38,7 +38,7 @@
 		owner.balloon_alert(owner, "请先退出屋主状态")
 		return FALSE
 
-	owner.balloon_alert(owner, LANG("datum.c3b43a81ef42b93e", list(tumor.is_dormant ? "leaving" : "entering")))
+	owner.balloon_alert(owner, LANG(tumor.is_dormant ? "manual.hemophage_exit_dormancy" : "manual.hemophage_enter_dormancy", null))
 
 	if(!do_after(owner, 3 SECONDS))
 		owner.balloon_alert(owner, LANG("datum.be74d0de71ab25f1", null))
