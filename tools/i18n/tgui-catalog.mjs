@@ -1840,6 +1840,9 @@ function buildReverseTranslations(locale) {
       const target = localeCatalog[key];
       if (
         typeof source === 'string' &&
+        // Boolean labels need their own UI context instead of a glossary meaning.
+        source !== 'true' &&
+        source !== 'false' &&
         typeof target === 'string' &&
         target !== source &&
         /[\u3400-\u9fff]/.test(target)

@@ -1038,9 +1038,6 @@
   "Add:": [
     "tgui:PlayerPanel"
   ],
-  "Added by {0}.": [
-    "tgui:Loadouts"
-  ],
   "Added by: {0}": [
     "tgui:Content"
   ],
@@ -1642,14 +1639,8 @@
   "Always Human as Operative": [
     "tgui:operative_species"
   ],
-  "Always On": [
-    "dm:labels"
-  ],
   "Always randomize": [
     "tgui:RandomizationButton"
-  ],
-  "Always/Whenever": [
-    "dm:labels"
   ],
   "Amanitin": [
     "dm:labels"
@@ -1907,9 +1898,6 @@
   "Anti-Skub": [
     "dm:labels"
   ],
-  "Anti-Tamper Bomb will activate {0}": [
-    "tgui:AbandonedCrate"
-  ],
   "Anti-freeze": [
     "dm:labels"
   ],
@@ -1940,9 +1928,6 @@
   "Anubus": [
     "dm:labels"
   ],
-  "Anus": [
-    "dm:labels"
-  ],
   "Any": [
     "dm:labels"
   ],
@@ -1968,9 +1953,6 @@
     "tgui:Newspaper"
   ],
   "Apathetic": [
-    "dm:labels"
-  ],
-  "Aphrodisiacal Bite": [
     "dm:labels"
   ],
   "Apiarist": [
@@ -2255,12 +2237,6 @@
   "Armory Superintendent": [
     "dm:labels"
   ],
-  "Aro/Ace": [
-    "dm:labels"
-  ],
-  "Aromantic": [
-    "dm:labels"
-  ],
   "Arrest. Target must have valid crimes to set this status.": [
     "tgui:constants"
   ],
@@ -2324,9 +2300,6 @@
   "Ascetic": [
     "dm:labels"
   ],
-  "Asexual": [
-    "dm:labels"
-  ],
   "Asexual Flag": [
     "dm:labels"
   ],
@@ -2343,12 +2316,6 @@
     "dm:labels"
   ],
   "Ashtongue": [
-    "dm:labels"
-  ],
-  "Ask": [
-    "dm:labels"
-  ],
-  "Ask (L)OOC": [
     "dm:labels"
   ],
   "Ask For Update": [
@@ -2842,6 +2809,9 @@
     "tgui:ColorSetter",
     "tgui:Generators"
   ],
+  "B@L00NY skillchip": [
+    "dm:labels"
+  ],
   "BASE LOCKED": [
     "tgui:ShuttleConsole"
   ],
@@ -2979,15 +2949,6 @@
   "Baldium": [
     "dm:labels"
   ],
-  "Ball Gag": [
-    "dm:labels"
-  ],
-  "Ball Mittens": [
-    "dm:labels"
-  ],
-  "Ballet Heels": [
-    "dm:labels"
-  ],
   "Balloon Mace": [
     "dm:labels"
   ],
@@ -3052,12 +3013,6 @@
     "dm:labels"
   ],
   "Bar of Soap": [
-    "dm:labels"
-  ],
-  "Barbed, Knotted": [
-    "dm:labels"
-  ],
-  "Barbed, Knotted (Alt)": [
     "dm:labels"
   ],
   "Barber": [
@@ -3665,9 +3620,6 @@
   "Biotech Compatibility": [
     "dm:labels"
   ],
-  "Bisexual": [
-    "dm:labels"
-  ],
   "Bisexual Flag": [
     "dm:labels"
   ],
@@ -3875,6 +3827,9 @@
   ],
   "Blank Objective": [
     "tgui:OpposingForcePanel"
+  ],
+  "Blank Round Face, Flat": [
+    "dm:labels"
   ],
   "Blank State": [
     "tgui:GreyscaleModifyMenu"
@@ -4473,15 +4428,6 @@
   "Bottles": [
     "tgui:ChemPress"
   ],
-  "Bottom - Dom": [
-    "dm:labels"
-  ],
-  "Bottom - Sub": [
-    "dm:labels"
-  ],
-  "Bottom - Switch": [
-    "dm:labels"
-  ],
   "Bouncer": [
     "dm:labels"
   ],
@@ -4529,9 +4475,6 @@
   "Box of Candles": [
     "dm:labels"
   ],
-  "Box of Condoms": [
-    "dm:labels"
-  ],
   "Box of Crayons": [
     "dm:labels"
   ],
@@ -4565,9 +4508,6 @@
   "Bra - Bee-kini": [
     "dm:labels"
   ],
-  "Bra - Chastity": [
-    "dm:labels"
-  ],
   "Bra - Commie": [
     "dm:labels"
   ],
@@ -4581,12 +4521,6 @@
     "dm:labels"
   ],
   "Bra - Halterneck (Alt)": [
-    "dm:labels"
-  ],
-  "Bra - Latex": [
-    "dm:labels"
-  ],
-  "Bra - Lingerie": [
     "dm:labels"
   ],
   "Bra - Neko": [
@@ -4756,9 +4690,6 @@
     "dm:labels"
   ],
   "Bridge Underling": [
-    "dm:labels"
-  ],
-  "Bridle": [
     "dm:labels"
   ],
   "Brief outfit": [
@@ -5073,13 +5004,7 @@
   "Bunny Lunchbox": [
     "dm:labels"
   ],
-  "Bunny Suit": [
-    "dm:labels"
-  ],
   "Bunny Tailcoat": [
-    "dm:labels"
-  ],
-  "Buns of Thunder": [
     "dm:labels"
   ],
   "Bureaucratic Goat Plush": [
@@ -5162,9 +5087,6 @@
     "dm:labels"
   ],
   "Butter": [
-    "dm:labels"
-  ],
-  "Buttplug": [
     "dm:labels"
   ],
   "Buy": [
@@ -5445,9 +5367,6 @@
     "dm:labels"
   ],
   "Camouflage Uniform": [
-    "dm:labels"
-  ],
-  "Camphor": [
     "dm:labels"
   ],
   "Can Run": [
@@ -6243,12 +6162,6 @@
   "Chassis": [
     "dm:labels"
   ],
-  "Chastity Belt": [
-    "dm:labels"
-  ],
-  "Chastity Cage": [
-    "dm:labels"
-  ],
   "Chat Client": [
     "dm:labels"
   ],
@@ -6283,9 +6196,6 @@
     "tgui:CivCargoHoldTerminal"
   ],
   "Check OOC": [
-    "dm:labels"
-  ],
-  "Check OOC Notes": [
     "dm:labels"
   ],
   "Check Tram Controller!": [
@@ -6517,9 +6427,6 @@
     "dm:labels"
   ],
   "Chlorine": [
-    "dm:labels"
-  ],
-  "Choke Slut": [
     "dm:labels"
   ],
   "Choker": [
@@ -6871,9 +6778,6 @@
   "Click your target...": [
     "tgui:index"
   ],
-  "Clicker": [
-    "dm:labels"
-  ],
   "Clicking on something as a ghost will examine it.": [
     "tgui:ghost"
   ],
@@ -6887,7 +6791,7 @@
   "Clipboard Jockey": [
     "dm:labels"
   ],
-  "Cloaca": [
+  "Cloak of the Prophet (Replica)": [
     "dm:labels"
   ],
   "Clock In": [
@@ -7044,15 +6948,6 @@
     "dm:labels"
   ],
   "Clumsy Tail": [
-    "dm:labels"
-  ],
-  "Clussy gloves": [
-    "dm:labels"
-  ],
-  "Clussy heels": [
-    "dm:labels"
-  ],
-  "Clussy outfit": [
     "dm:labels"
   ],
   "Cobra Hood": [
@@ -7428,9 +7323,6 @@
   "Command Aide": [
     "dm:labels"
   ],
-  "Command Bikini": [
-    "dm:labels"
-  ],
   "Command Boatcloak": [
     "dm:labels"
   ],
@@ -7589,9 +7481,6 @@
   "Concrete": [
     "dm:labels"
   ],
-  "Concubus": [
-    "dm:labels"
-  ],
   "Condense": [
     "tgui:ProduceConsole"
   ],
@@ -7613,9 +7502,6 @@
     "tgui:ChemMixingChamber",
     "tgui:ChemReactionChamber",
     "tgui:SpawnersMenu"
-  ],
-  "Condom": [
-    "dm:labels"
   ],
   "Confectionist": [
     "dm:labels"
@@ -7779,9 +7665,6 @@
   ],
   "Construction Mode": [
     "tgui:ModulesPane"
-  ],
-  "Consultant Bikini": [
-    "dm:labels"
   ],
   "Consumable": [
     "dm:labels"
@@ -8464,9 +8347,6 @@
   "Criticality": [
     "tgui:RBMK2"
   ],
-  "Crocin": [
-    "dm:labels"
-  ],
   "Crop Top Turtleneck": [
     "dm:labels"
   ],
@@ -8546,9 +8426,6 @@
     "tgui:index"
   ],
   "Culinary Artist": [
-    "dm:labels"
-  ],
-  "Cult": [
     "dm:labels"
   ],
   "Cultist": [
@@ -8798,9 +8675,6 @@
   "Custom Damage": [
     "tgui:constants"
   ],
-  "Custom Dildo": [
-    "dm:labels"
-  ],
   "Custom Outfit Manager": [
     "tgui:OutfitManager"
   ],
@@ -8948,9 +8822,6 @@
     "dm:labels"
   ],
   "Cybernetic Wolf (Inverted)": [
-    "dm:labels"
-  ],
-  "Cybernetic bladder": [
     "dm:labels"
   ],
   "Cybernetic eyes": [
@@ -9689,9 +9560,6 @@
   "Demonic Powers": [
     "tgui:AntagInfoDemon"
   ],
-  "Dentata": [
-    "dm:labels"
-  ],
   "Deny": [
     "tgui:Interview",
     "tgui:OpposingForcePanel"
@@ -9763,9 +9631,6 @@
     "tgui:StripMenu"
   ],
   "Depression": [
-    "dm:labels"
-  ],
-  "Deprivation Helmet": [
     "dm:labels"
   ],
   "Deputy Commissioner": [
@@ -10068,9 +9933,6 @@
     "dm:labels"
   ],
   "Digitigrade prosthetic right leg": [
-    "dm:labels"
-  ],
-  "Dildo": [
     "dm:labels"
   ],
   "Diligent": [
@@ -10452,18 +10314,6 @@
   "Dome": [
     "dm:labels"
   ],
-  "Dominant Aura": [
-    "dm:labels"
-  ],
-  "Dominant Cap": [
-    "dm:labels"
-  ],
-  "Dominant Heels": [
-    "dm:labels"
-  ],
-  "Dominatrix Dress": [
-    "dm:labels"
-  ],
   "Don gamer cloak": [
     "tgui:playtime_reward_cloak"
   ],
@@ -10519,9 +10369,6 @@
   "Doorwoman": [
     "dm:labels"
   ],
-  "Dopamine": [
-    "dm:labels"
-  ],
   "Dorsal Down": [
     "dm:labels"
   ],
@@ -10529,9 +10376,6 @@
     "dm:labels"
   ],
   "Double Bun": [
-    "dm:labels"
-  ],
-  "Double Dildo": [
     "dm:labels"
   ],
   "Double Drills": [
@@ -10755,9 +10599,6 @@
   "Dullahan": [
     "dm:labels"
   ],
-  "Dumb For Cum": [
-    "dm:labels"
-  ],
   "Dump": [
     "tgui:ModulesPane"
   ],
@@ -10856,9 +10697,6 @@
   "ENGINES:": [
     "tgui:EmergencyShuttleConsole"
   ],
-  "ENT-PET Mk.II ULTRA skillchip": [
-    "dm:labels"
-  ],
   "ERROR": [
     "dm:labels",
     "tgui:AppearanceInfo",
@@ -10902,8 +10740,7 @@
     "tgui:NtosNetDos"
   ],
   "EXTREME PRIORITY": [
-    "tgui:MessageWriteTab",
-    "tgui:RequestsConsoleHeader"
+    "tgui:MessageWriteTab"
   ],
   "Each department (nation) has an objective. It's a freeform objective, so try your best to follow it as you would a freeform abductor objective. From experience, eventually nations conflict and devolve into war. As long as both departments know what and why conflict is starting, that's a green light to attack opposing nations.": [
     "tgui:AntagInfoSeparatist"
@@ -11339,9 +11176,6 @@
     "tgui:AbductorConsole"
   ],
   "Emergency Toolbox": [
-    "dm:labels"
-  ],
-  "Emergency aphrodisiac shot": [
     "dm:labels"
   ],
   "Emission's Helmet": [
@@ -11917,9 +11751,6 @@
     "tgui:ApcControl",
     "tgui:PowerMonitor"
   ],
-  "Equine": [
-    "dm:labels"
-  ],
   "Equip your leaders with the best gear you can find.": [
     "tgui:AntagInfoRevolution"
   ],
@@ -12222,9 +12053,6 @@
   "Explore": [
     "tgui:ExodroneConsole"
   ],
-  "Explorer Stripper Outfit": [
-    "dm:labels"
-  ],
   "Explosion": [
     "tgui:PlayerPanel"
   ],
@@ -12310,9 +12138,6 @@
     "tgui:GhostMenu"
   ],
   "Extra height shot": [
-    "dm:labels"
-  ],
-  "Extra-Productive Genitals": [
     "dm:labels"
   ],
   "Extract": [
@@ -12808,9 +12633,6 @@
   "Filing Cabinet": [
     "tgui:FilingCabinet"
   ],
-  "Fill in the following lines: {0}": [
-    "tgui:AdminPDA"
-  ],
   "Filling": [
     "tgui:ChemMixingChamber",
     "tgui:ChemReactionChamber"
@@ -13046,12 +12868,6 @@
   "Flare": [
     "dm:labels"
   ],
-  "Flared": [
-    "dm:labels"
-  ],
-  "Flared (Alt)": [
-    "dm:labels"
-  ],
   "Flash": [
     "dm:labels",
     "tgui:BrigTimer"
@@ -13108,9 +12924,6 @@
     "tgui:BattleArcade"
   ],
   "Fleet Admiral": [
-    "dm:labels"
-  ],
-  "Fleshlight": [
     "dm:labels"
   ],
   "Fleshy Belly": [
@@ -13830,9 +13643,6 @@
   "Furniture": [
     "dm:labels"
   ],
-  "Furred": [
-    "dm:labels"
-  ],
   "Furred Jacket": [
     "dm:labels"
   ],
@@ -13990,16 +13800,10 @@
   "Game Panel": [
     "tgui:PodStatusPage"
   ],
-  "Gameplay Only": [
-    "dm:labels"
-  ],
   "Gamer": [
     "dm:labels"
   ],
   "Games": [
-    "dm:labels"
-  ],
-  "Gaping": [
     "dm:labels"
   ],
   "Gardener": [
@@ -14053,9 +13857,6 @@
   ],
   "Gather weapons and armor.": [
     "tgui:AntagInfoRevolution"
-  ],
-  "Gay": [
-    "dm:labels"
   ],
   "Gear": [
     "dm:labels"
@@ -14183,9 +13984,6 @@
     "dm:labels"
   ],
   "Genetics Researcher": [
-    "dm:labels"
-  ],
-  "Genital Sniffer": [
     "dm:labels"
   ],
   "Genome Sequencer™": [
@@ -14966,9 +14764,6 @@
   "Hairfre": [
     "dm:labels"
   ],
-  "Hairy": [
-    "dm:labels"
-  ],
   "Hakka-Mate": [
     "dm:labels"
   ],
@@ -14977,9 +14772,6 @@
   ],
   "Half Height Aperture:": [
     "tgui:NtosCamera"
-  ],
-  "Half Latex Catsuit": [
-    "dm:labels"
   ],
   "Half Mask Respirator": [
     "dm:labels"
@@ -15335,9 +15127,6 @@
   "Headpat": [
     "dm:interactions"
   ],
-  "Headpat Slut": [
-    "dm:labels"
-  ],
   "Headphones": [
     "dm:labels"
   ],
@@ -15523,12 +15312,6 @@
   "Helpful": [
     "tgui:Secrets"
   ],
-  "Hemi": [
-    "dm:labels"
-  ],
-  "Hemi (Alt)": [
-    "dm:labels"
-  ],
   "Hemiplegic": [
     "dm:labels",
     "tgui:hemiplegic"
@@ -15601,9 +15384,6 @@
     "tgui:ColorSetter"
   ],
   "Hexacrete": [
-    "dm:labels"
-  ],
-  "Hexacrocin": [
     "dm:labels"
   ],
   "Hexagon": [
@@ -16060,9 +15840,6 @@
   "Human": [
     "dm:labels"
   ],
-  "Human (Alt)": [
-    "dm:labels"
-  ],
   "Human Authority Whitelist Setting": [
     "dm:labels"
   ],
@@ -16172,28 +15949,10 @@
   "Hypersensitive": [
     "dm:labels"
   ],
-  "Hypersexual": [
-    "dm:labels"
-  ],
   "Hypertorus Fusion Reactor control panel": [
     "tgui:index"
   ],
   "Hypnodemon's Ring": [
-    "dm:labels"
-  ],
-  "Hypnophrase": [
-    "dm:labels"
-  ],
-  "Hypnotic": [
-    "dm:labels"
-  ],
-  "Hypnotic Gaze": [
-    "dm:labels"
-  ],
-  "Hypnotic Goggles": [
-    "dm:labels"
-  ],
-  "Hypnotic Optics": [
     "dm:labels"
   ],
   "Hypovial": [
@@ -16728,9 +16487,6 @@
   "Incuboi Plushie": [
     "dm:labels"
   ],
-  "Incubus draft autoinjector": [
-    "dm:labels"
-  ],
   "Indebted": [
     "dm:labels"
   ],
@@ -16756,9 +16512,6 @@
     "dm:labels"
   ],
   "Inferno Suit": [
-    "dm:labels"
-  ],
-  "Infertile": [
     "dm:labels"
   ],
   "Infinite": [
@@ -16795,9 +16548,6 @@
   ],
   "Inherit Modifiers": [
     "tgui:RaptorDex"
-  ],
-  "Inheritance: {0}%": [
-    "tgui:FishAnalyzer"
   ],
   "Inherited Traits": [
     "tgui:RaptorDex"
@@ -17106,9 +16856,6 @@
   "Interactions": [
     "tgui:MainContent"
   ],
-  "Interdimensional Terrorist Plushie": [
-    "dm:labels"
-  ],
   "Interdyne": [
     "dm:labels"
   ],
@@ -17143,7 +16890,6 @@
     "dm:labels"
   ],
   "Internal": [
-    "dm:labels",
     "tgui:AtmosControls"
   ],
   "Internal & External": [
@@ -17539,9 +17285,6 @@
   "Jobs": [
     "tgui:TrackedPlaytime"
   ],
-  "Jockstrap": [
-    "dm:labels"
-  ],
   "Joestar": [
     "dm:labels"
   ],
@@ -17791,12 +17534,6 @@
   "Kinetic prosthetic right leg": [
     "dm:labels"
   ],
-  "Kinky Collar": [
-    "dm:labels"
-  ],
-  "Kiss Slut": [
-    "dm:labels"
-  ],
   "Kitchen Machines": [
     "dm:labels"
   ],
@@ -17920,18 +17657,6 @@
   "Knot": [
     "tgui:StripMenu"
   ],
-  "Knotted": [
-    "dm:labels"
-  ],
-  "Knotted (Alt)": [
-    "dm:labels"
-  ],
-  "Knotted Hemi": [
-    "dm:labels"
-  ],
-  "Knotted Hemi (Alt)": [
-    "dm:labels"
-  ],
   "Knowledge Shop": [
     "tgui:AntagInfoHeretic"
   ],
@@ -18024,9 +17749,6 @@
   ],
   "LUCKY SPIN!": [
     "tgui:SlotMachine"
-  ],
-  "La Coom Bomb": [
-    "dm:labels"
   ],
   "Lab Technician": [
     "dm:labels"
@@ -18178,42 +17900,6 @@
   "Latejoin Start": [
     "tgui:DynamicAdmin"
   ],
-  "Latex Catsuit": [
-    "dm:labels"
-  ],
-  "Latex Gas Mask": [
-    "dm:labels"
-  ],
-  "Latex Gloves": [
-    "dm:labels"
-  ],
-  "Latex Half-Catsuit": [
-    "dm:labels"
-  ],
-  "Latex Heels": [
-    "dm:labels"
-  ],
-  "Latex Maid Apron": [
-    "dm:labels"
-  ],
-  "Latex Maid Costume": [
-    "dm:labels"
-  ],
-  "Latex Paw Mittens": [
-    "dm:labels"
-  ],
-  "Latex Sleeping Bag": [
-    "dm:labels"
-  ],
-  "Latex Socks": [
-    "dm:labels"
-  ],
-  "Latex Straight Jacket": [
-    "dm:labels"
-  ],
-  "Latex sleeves": [
-    "dm:labels"
-  ],
   "Lauded Halo": [
     "dm:labels"
   ],
@@ -18322,7 +18008,6 @@
     "tgui:LanguagesMenu"
   ],
   "Leash": [
-    "dm:labels",
     "tgui:PaiCard"
   ],
   "Leather Apron": [
@@ -18350,9 +18035,6 @@
     "dm:labels"
   ],
   "Leather Satchel": [
-    "dm:labels"
-  ],
-  "Leather Whip": [
     "dm:labels"
   ],
   "Leather coat with fur": [
@@ -18476,9 +18158,6 @@
   "Leporid": [
     "dm:labels"
   ],
-  "Lesbian": [
-    "dm:labels"
-  ],
   "Lesbian Flag": [
     "dm:labels"
   ],
@@ -18503,12 +18182,6 @@
   ],
   "Level: [{0}]": [
     "tgui:SkillPanel"
-  ],
-  "Lewd Toys": [
-    "dm:labels"
-  ],
-  "Lewd medipen box": [
-    "dm:labels"
   ],
   "Lexorin": [
     "dm:labels"
@@ -19159,6 +18832,9 @@
   "Long Johns": [
     "dm:labels"
   ],
+  "Long Maid Uniform": [
+    "dm:labels"
+  ],
   "Long Modern Coat": [
     "dm:labels"
   ],
@@ -19169,6 +18845,9 @@
     "dm:labels"
   ],
   "Long Pigeon (Splurt)": [
+    "dm:labels"
+  ],
+  "Long Robe": [
     "dm:labels"
   ],
   "Long Rubber Gloves": [
@@ -19374,19 +19053,19 @@
   "Lunar Halo": [
     "dm:labels"
   ],
+  "Luna娃娃": [
+    "dm:labels"
+  ],
   "Lunchbox Design": [
     "tgui:lunchbox"
+  ],
+  "Lunchbox User": [
+    "dm:labels"
   ],
   "Lungs": [
     "dm:labels"
   ],
   "Lustrous": [
-    "dm:labels"
-  ],
-  "Lustwish": [
-    "dm:labels"
-  ],
-  "Lustwish MOD Plating": [
     "dm:labels"
   ],
   "Luxuries": [
@@ -19434,12 +19113,6 @@
   ],
   "MELTDOWN": [
     "tgui:RBMK2"
-  ],
-  "MKUltra": [
-    "dm:labels"
-  ],
-  "MOD Hypnotic Visor Module": [
-    "dm:labels"
   ],
   "MOD Interface Panel": [
     "tgui:MODsuit"
@@ -19521,9 +19194,6 @@
     "tgui:MinigamesMenu"
   ],
   "Magic Eightball": [
-    "dm:labels"
-  ],
-  "Magic Wand": [
     "dm:labels"
   ],
   "Magical Transportation": [
@@ -19947,9 +19617,6 @@
   "Masks": [
     "dm:labels"
   ],
-  "Masochism": [
-    "dm:labels"
-  ],
   "Masquerade Mask": [
     "dm:labels"
   ],
@@ -20128,12 +19795,6 @@
   ],
   "Mechanical Status": [
     "tgui:TramController"
-  ],
-  "Mechanical and Roleplay": [
-    "dm:labels"
-  ],
-  "Mechanical only": [
-    "dm:labels"
   ],
   "Mechanist Fox Plushie": [
     "dm:labels"
@@ -20320,9 +19981,6 @@
     "dm:labels"
   ],
   "Medical Scrying Lens Disk": [
-    "dm:labels"
-  ],
-  "Medical Skulldog Plushie": [
     "dm:labels"
   ],
   "Medical Student": [
@@ -20981,6 +20639,9 @@
   "Monarch Antlers": [
     "dm:labels"
   ],
+  "Mona娃娃": [
+    "dm:labels"
+  ],
   "Money Available: {0}cr": [
     "tgui:NtosSpaceBetting"
   ],
@@ -21591,9 +21252,6 @@
   "NIFSoft Programs ({0} slot{1} available)": [
     "tgui:NifProgramList"
   ],
-  "NO CELL": [
-    "tgui:Portagrav"
-  ],
   "NONE": [
     "tgui:AppearanceInfo"
   ],
@@ -22060,7 +21718,6 @@
     "tgui:FoodPreferences"
   ],
   "Never": [
-    "dm:labels",
     "tgui:GeneralPrefs"
   ],
   "New": [
@@ -22291,9 +21948,6 @@
   "No Disk Inserted": [
     "tgui:DopplerArray",
     "tgui:TankCompressor"
-  ],
-  "No ERP": [
-    "dm:labels"
   ],
   "No Experiment Machine Detected": [
     "tgui:AbductorConsole"
@@ -23134,12 +22788,6 @@
   "Nonbinary": [
     "dm:labels"
   ],
-  "Nondescript": [
-    "dm:labels"
-  ],
-  "Nondescript (Alt)": [
-    "dm:labels"
-  ],
   "None": [
     "dm:labels",
     "tgui:AlarmStatus",
@@ -23480,12 +23128,6 @@
     "dm:antagonists"
   ],
   "Nude": [
-    "dm:labels"
-  ],
-  "Nude Only": [
-    "dm:labels"
-  ],
-  "Nudist": [
     "dm:labels"
   ],
   "Nuke": [
@@ -23879,9 +23521,6 @@
     "dm:labels"
   ],
   "Omnigender": [
-    "dm:labels"
-  ],
-  "Omnisexual": [
     "dm:labels"
   ],
   "Omnizine": [
@@ -24534,9 +24173,6 @@
   "Overwrite Objectives Data": [
     "tgui:constants"
   ],
-  "Oviparity": [
-    "dm:labels"
-  ],
   "Owl (Splurt)": [
     "dm:labels"
   ],
@@ -24658,9 +24294,6 @@
   "PRINT": [
     "tgui:RequestManager"
   ],
-  "PRIORITY": [
-    "tgui:RequestsConsoleHeader"
-  ],
   "PTN": [
     "tgui:SeedTable"
   ],
@@ -24734,12 +24367,6 @@
   "Painting Information": [
     "tgui:PaintingAdminPanel"
   ],
-  "Pair": [
-    "dm:labels"
-  ],
-  "Pair (Alt)": [
-    "dm:labels"
-  ],
   "Pair of Binoculars": [
     "dm:labels"
   ],
@@ -24757,9 +24384,6 @@
   ],
   "Panic Siphon": [
     "tgui:Home"
-  ],
-  "Pansexual": [
-    "dm:labels"
   ],
   "Pansexual Flag": [
     "dm:labels"
@@ -24786,12 +24410,6 @@
     "dm:labels"
   ],
   "Panties - Freedom": [
-    "dm:labels"
-  ],
-  "Panties - Latex": [
-    "dm:labels"
-  ],
-  "Panties - Lingerie": [
     "dm:labels"
   ],
   "Panties - Neko": [
@@ -24945,12 +24563,6 @@
   "Past Security Records": [
     "tgui:RecordView"
   ],
-  "Pasties": [
-    "dm:labels"
-  ],
-  "Pasties (Alt)": [
-    "dm:labels"
-  ],
   "Pastry": [
     "dm:labels"
   ],
@@ -25033,10 +24645,6 @@
   "Payload Status": [
     "tgui:NtosRevelation"
   ],
-  "Payout: {0} cr": [
-    "tgui:CivCargoHoldTerminal",
-    "tgui:NtosCivCargoHoldTerminal"
-  ],
   "Pays to the account of {0}.": [
     "tgui:Vendatray"
   ],
@@ -25072,9 +24680,6 @@
     "dm:labels"
   ],
   "Penlight": [
-    "dm:labels"
-  ],
-  "Pentacamphor": [
     "dm:labels"
   ],
   "Pentaerythritol": [
@@ -25173,9 +24778,6 @@
   "Personal Physician": [
     "dm:labels"
   ],
-  "Personal Space": [
-    "dm:labels"
-  ],
   "Personal View": [
     "tgui:AtmosControlPanel"
   ],
@@ -25234,9 +24836,6 @@
   ],
   "Petri Dish Sample": [
     "tgui:Microscope"
-  ],
-  "Phallic Ball Gag (Dangerous)": [
-    "dm:labels"
   ],
   "Phantom Glasses": [
     "dm:labels"
@@ -25459,25 +25058,10 @@
   "Pink": [
     "dm:labels"
   ],
-  "Pink Clown Gloves": [
-    "dm:labels"
-  ],
-  "Pink Clown Heels": [
-    "dm:labels"
-  ],
   "Pink Clown Shoes": [
     "dm:labels"
   ],
-  "Pink Clown Skirt": [
-    "dm:labels"
-  ],
-  "Pink Clown Wig": [
-    "dm:labels"
-  ],
   "Pink Fannypack": [
-    "dm:labels"
-  ],
-  "Pink Heels": [
     "dm:labels"
   ],
   "Pink Scarf": [
@@ -25646,14 +25230,12 @@
   ],
   "Play": [
     "tgui:AdventureBrowser",
+    "tgui:BotAnnouncement",
     "tgui:ChemRecipeDebug",
     "tgui:Jukebox"
   ],
   "Play Sound To": [
     "tgui:PlayerPanel"
-  ],
-  "Play {0}": [
-    "tgui:BotAnnouncement"
   ],
   "Playback Settings:{0}{1}{2}": [
     "tgui:InstrumentEditor"
@@ -25989,9 +25571,6 @@
   "Polyjuice": [
     "dm:labels"
   ],
-  "Polysexual": [
-    "dm:labels"
-  ],
   "Pompadour": [
     "dm:labels"
   ],
@@ -26120,9 +25699,6 @@
     "dm:labels"
   ],
   "Port Tarkon neckpin": [
-    "dm:labels"
-  ],
-  "Portal Fleshlight and Underwear": [
     "dm:labels"
   ],
   "Portrait Picker": [
@@ -26848,9 +26424,6 @@
   "Protective Custody Prisoner Jumpsuit": [
     "dm:labels"
   ],
-  "Protective Protogen Plushie": [
-    "dm:labels"
-  ],
   "Protein": [
     "dm:labels"
   ],
@@ -26969,9 +26542,6 @@
     "dm:labels"
   ],
   "Puffer Vest": [
-    "dm:labels"
-  ],
-  "Puffy": [
     "dm:labels"
   ],
   "Pull": [
@@ -27142,12 +26712,6 @@
   "Quaalude": [
     "dm:labels"
   ],
-  "Quad": [
-    "dm:labels"
-  ],
-  "Quad (Alt)": [
-    "dm:labels"
-  ],
   "Quad Antennae": [
     "dm:labels"
   ],
@@ -27237,9 +26801,6 @@
   ],
   "Quick Reply": [
     "tgui:MessageViewTab"
-  ],
-  "Quick Step": [
-    "dm:labels"
   ],
   "Quickbind": [
     "tgui:ClockworkSlab"
@@ -28361,9 +27922,6 @@
   "Remote Robot Control": [
     "tgui:RemoteRobotControl"
   ],
-  "Remote Vibroegg": [
-    "dm:labels"
-  ],
   "Remotely Controlled": [
     "tgui:PortableTurret"
   ],
@@ -29032,13 +28590,7 @@
   "Revealing Christmas Suit": [
     "dm:labels"
   ],
-  "Revealing Dress": [
-    "dm:labels"
-  ],
   "Revealing Green Christmas Suit": [
-    "dm:labels"
-  ],
-  "Revealing office uniform": [
     "dm:labels"
   ],
   "Reveals the per-limb transparency sliders for your arms and legs. While off, those limbs stay fully opaque.": [
@@ -29112,9 +28664,6 @@
   "Rigel Prime, the center of the Rigel system, burns hot, basking its planetary bodies in warmth and radiation.": [
     "tgui:OrionGame"
   ],
-  "Rigger": [
-    "dm:labels"
-  ],
   "Right": [
     "tgui:ChemFilter",
     "tgui:ChemSplitter"
@@ -29172,9 +28721,6 @@
   ],
   "Rights are currently extended to {0} only.": [
     "tgui:BubberChangelog"
-  ],
-  "Ring Gag": [
-    "dm:labels"
   ],
   "Ring Tail (Long)": [
     "dm:labels"
@@ -29306,9 +28852,6 @@
   "Role list{0}": [
     "tgui:MafiaPanel"
   ],
-  "Roleplay only": [
-    "dm:labels"
-  ],
   "Roll target random job. You can re-roll or cancel your random job if you don't like it.": [
     "tgui:JobSelection"
   ],
@@ -29364,9 +28907,6 @@
     "tgui:HilbertsHotelCheckout"
   ],
   "Rootroll": [
-    "dm:labels"
-  ],
-  "Rope bunny": [
     "dm:labels"
   ],
   "Rose": [
@@ -29648,9 +29188,6 @@
     "dm:labels"
   ],
   "Saddlebags": [
-    "dm:labels"
-  ],
-  "Sadism": [
     "dm:labels"
   ],
   "Sadness": [
@@ -30617,9 +30154,6 @@
   "Security Specialist": [
     "dm:labels"
   ],
-  "Security Stripper Outfit": [
-    "dm:labels"
-  ],
   "Security Systems": [
     "tgui:NtosNetMonitor"
   ],
@@ -31218,15 +30752,6 @@
   "Severity": [
     "tgui:Virus"
   ],
-  "Sex Holosign Projector": [
-    "dm:labels"
-  ],
-  "Sextuple": [
-    "dm:labels"
-  ],
-  "Sextuple (Alt)": [
-    "dm:labels"
-  ],
   "Sexy Snoodle Plushie": [
     "dm:labels"
   ],
@@ -31401,12 +30926,6 @@
   "Shears": [
     "tgui:GlassBlowing"
   ],
-  "Sheath": [
-    "dm:labels"
-  ],
-  "Sheathed pair": [
-    "dm:labels"
-  ],
   "Shell": [
     "tgui:AirlockElectronics"
   ],
@@ -31423,15 +30942,6 @@
     "dm:labels"
   ],
   "Sheriff Hat": [
-    "dm:labels"
-  ],
-  "Shibari": [
-    "dm:labels"
-  ],
-  "Shibari Ropes": [
-    "dm:labels"
-  ],
-  "Shibari Sleeves": [
     "dm:labels"
   ],
   "Shield Strength": [
@@ -31569,13 +31079,7 @@
   "Shochu": [
     "dm:labels"
   ],
-  "Shock Collar Kit": [
-    "dm:labels"
-  ],
   "Shock Touch": [
-    "dm:labels"
-  ],
-  "Shockcollar": [
     "dm:labels"
   ],
   "Shockwave Radius": [
@@ -31743,9 +31247,6 @@
     "dm:labels"
   ],
   "Shorter Long Bedhead": [
-    "dm:labels"
-  ],
-  "Shot of concentrated lust": [
     "dm:labels"
   ],
   "Should it be sent to everyone?": [
@@ -32143,9 +31644,6 @@
     "tgui:NtosFileManager",
     "tgui:PlayerPanel"
   ],
-  "Size Collar": [
-    "dm:labels"
-  ],
   "Skateboard": [
     "dm:labels"
   ],
@@ -32189,9 +31687,6 @@
     "tgui:index"
   ],
   "Skittish": [
-    "dm:labels"
-  ],
-  "Skoliosexual": [
     "dm:labels"
   ],
   "Skreking Vox Plushie": [
@@ -32339,9 +31834,6 @@
     "dm:labels"
   ],
   "Slimeperson": [
-    "dm:labels"
-  ],
-  "Slit": [
     "dm:labels"
   ],
   "Slither": [
@@ -32524,9 +32016,6 @@
     "dm:labels"
   ],
   "Sock": [
-    "dm:labels"
-  ],
-  "Socks - Latex": [
     "dm:labels"
   ],
   "Socks color": [
@@ -32717,9 +32206,6 @@
     "dm:labels"
   ],
   "Spaniel (Le Goom)": [
-    "dm:labels"
-  ],
-  "Spanking Pad": [
     "dm:labels"
   ],
   "Spare Cassette Tape": [
@@ -33068,9 +32554,6 @@
     "dm:labels"
   ],
   "Squish-Me-Tesh Plush": [
-    "dm:labels"
-  ],
-  "Squished": [
     "dm:labels"
   ],
   "Squishy Shadekin Plush": [
@@ -33626,9 +33109,6 @@
   "Strapless Two-Piece Swimsuit": [
     "dm:labels"
   ],
-  "Strapon": [
-    "dm:labels"
-  ],
   "Strawberry Daiquiri": [
     "dm:labels"
   ],
@@ -33687,9 +33167,6 @@
     "dm:labels"
   ],
   "Striped tail": [
-    "dm:labels"
-  ],
-  "Stripper Outfit": [
     "dm:labels"
   ],
   "Stripping {0}": [
@@ -33835,9 +33312,6 @@
     "dm:labels"
   ],
   "Succubus Tattoo 3 Layer": [
-    "dm:labels"
-  ],
-  "Succubus milk autoinjector": [
     "dm:labels"
   ],
   "Suffix": [
@@ -34016,9 +33490,6 @@
     "dm:labels"
   ],
   "Suspicious Spider Plushie": [
-    "dm:labels"
-  ],
-  "Suspiciously Glossy Headphones": [
     "dm:labels"
   ],
   "Suspiciously Glossy Ring": [
@@ -34799,12 +34270,6 @@
   "Taperecorder": [
     "dm:labels"
   ],
-  "Tapered": [
-    "dm:labels"
-  ],
-  "Tapered (Alt)": [
-    "dm:labels"
-  ],
   "Tarantula": [
     "dm:labels"
   ],
@@ -34860,7 +34325,28 @@
   "Targets": [
     "tgui:AntagInfoAssaultops"
   ],
+  "Tarkon Cargo Jumpsuit": [
+    "dm:labels"
+  ],
+  "Tarkon Command Jumpsuit": [
+    "dm:labels"
+  ],
+  "Tarkon Confidante Gauntlet": [
+    "dm:labels"
+  ],
   "Tarkon Cyborgs": [
+    "dm:labels"
+  ],
+  "Tarkon Engineer Jumpsuit": [
+    "dm:labels"
+  ],
+  "Tarkon Maintenance Jumpsuit": [
+    "dm:labels"
+  ],
+  "Tarkon Medical Jumpsuit": [
+    "dm:labels"
+  ],
+  "Tarkon Science Jumpsuit": [
     "dm:labels"
   ],
   "Tarot Card Deck": [
@@ -35112,12 +34598,6 @@
     "dm:labels"
   ],
   "Tentacle, Alt": [
-    "dm:labels"
-  ],
-  "Tentacled": [
-    "dm:labels"
-  ],
-  "Tentacled (Alt)": [
     "dm:labels"
   ],
   "Tequila": [
@@ -36189,18 +35669,6 @@
   "Thong": [
     "dm:labels"
   ],
-  "Thong (Alt)": [
-    "dm:labels"
-  ],
-  "Thong - Cheetah": [
-    "dm:labels"
-  ],
-  "Thong - Cow": [
-    "dm:labels"
-  ],
-  "Thong - Zebra": [
-    "dm:labels"
-  ],
   "Thread-Waisted Wasp": [
     "dm:labels"
   ],
@@ -36413,9 +35881,6 @@
   ],
   "Time until pod gets to station": [
     "tgui:constants"
-  ],
-  "Time until refresh: {0}": [
-    "tgui:SpyUplink"
   ],
   "Time:": [
     "tgui:Minesweeper"
@@ -36751,15 +36216,6 @@
   "Top (White)": [
     "dm:labels"
   ],
-  "Top - Dom": [
-    "dm:labels"
-  ],
-  "Top - Sub": [
-    "dm:labels"
-  ],
-  "Top - Switch": [
-    "dm:labels"
-  ],
   "Top Hat": [
     "dm:labels"
   ],
@@ -36906,9 +36362,6 @@
     "tgui:CrewConsoleBubbers",
     "tgui:CrewConsoleBubbersSec",
     "tgui:SolarControl"
-  ],
-  "Tracking Collar": [
-    "dm:labels"
   ],
   "Tracks": [
     "tgui:ZubbersStoryteller"
@@ -37831,9 +37284,6 @@
   "Urban Puffer Vest": [
     "dm:labels"
   ],
-  "Urine": [
-    "dm:labels"
-  ],
   "Use": [
     "tgui:TtsVoiceStudio",
     "tgui:constants"
@@ -38057,9 +37507,6 @@
   "Vegetarian": [
     "dm:labels"
   ],
-  "Velvet": [
-    "dm:labels"
-  ],
   "Velvet Kiss": [
     "dm:labels"
   ],
@@ -38073,9 +37520,6 @@
     "dm:labels"
   ],
   "Venom": [
-    "dm:labels"
-  ],
-  "Venom Siphon": [
     "dm:labels"
   ],
   "Venom Type": [
@@ -38122,33 +37566,6 @@
   "Vermouth": [
     "dm:labels"
   ],
-  "Verse - Dom": [
-    "dm:labels"
-  ],
-  "Verse - Sub": [
-    "dm:labels"
-  ],
-  "Verse - Switch": [
-    "dm:labels"
-  ],
-  "Verse-Bottom - Dom": [
-    "dm:labels"
-  ],
-  "Verse-Bottom - Sub": [
-    "dm:labels"
-  ],
-  "Verse-Bottom - Switch": [
-    "dm:labels"
-  ],
-  "Verse-Top - Dom": [
-    "dm:labels"
-  ],
-  "Verse-Top - Sub": [
-    "dm:labels"
-  ],
-  "Verse-Top - Switch": [
-    "dm:labels"
-  ],
   "Version 7815696ecbf1c96e6894b779456d330e": [
     "tgui:NtosNotepad"
   ],
@@ -38193,9 +37610,6 @@
   ],
   "Vials": [
     "tgui:ChemPress"
-  ],
-  "Vibrator": [
-    "dm:labels"
   ],
   "Vice Officer Jumpsuit": [
     "dm:labels"
@@ -38794,9 +38208,6 @@
   "WIPE": [
     "tgui:System"
   ],
-  "WIRE POWERED": [
-    "tgui:Portagrav"
-  ],
   "WITHDRAW": [
     "tgui:PaiSubmit"
   ],
@@ -39099,9 +38510,6 @@
   "Welded": [
     "tgui:LawRack"
   ],
-  "Well-Trained": [
-    "dm:labels"
-  ],
   "Well-worn Graphic Shirt": [
     "dm:labels"
   ],
@@ -39115,9 +38523,6 @@
     "dm:labels"
   ],
   "Wench's Dress": [
-    "dm:labels"
-  ],
-  "Werewolf": [
     "dm:labels"
   ],
   "West": [
@@ -39906,9 +39311,6 @@
   "Yellow Fannypack": [
     "dm:labels"
   ],
-  "Yellow Flashy": [
-    "dm:labels"
-  ],
   "Yellow Gloves": [
     "dm:labels"
   ],
@@ -39947,21 +39349,6 @@
     "tgui:SentienceFunBalloon",
     "tgui:TurretControl",
     "tgui:ZubbersStoryteller"
-  ],
-  "Yes - Dom": [
-    "dm:labels"
-  ],
-  "Yes - Pred": [
-    "dm:labels"
-  ],
-  "Yes - Prey": [
-    "dm:labels"
-  ],
-  "Yes - Sub": [
-    "dm:labels"
-  ],
-  "Yes - Switch": [
-    "dm:labels"
   ],
   "Yes.": [
     "tgui:AntagInfoSeparatist"
@@ -40258,12 +39645,6 @@
   ],
   "You have memorized the codewords, allowing you to recognise them when heard.": [
     "tgui:AntagInfoTraitor"
-  ],
-  "You have new unread": [
-    "tgui:RequestsConsoleHeader"
-  ],
-  "You have new unread {0}{1}messages": [
-    "tgui:RequestsConsoleHeader"
   ],
   "You have night vision and no territory, meaning you can thrive anywhere. Hatchlings can ventcrawl, while juveniles and adults can break doors and other obstacles with their bare teeth. Nowhere is safe from you!": [
     "tgui:AntagInfoBloodWorm"
@@ -40633,9 +40014,6 @@
     "tgui:Canvas",
     "tgui:index"
   ],
-  "Zoom: {0}x": [
-    "tgui:ControlBar"
-  ],
   "Zorgoia tail": [
     "dm:labels"
   ],
@@ -40680,6 +40058,12 @@
   "a fuck ass rabbit plushie": [
     "dm:labels"
   ],
+  "abandoned-crate.attempts-left\u0004Anti-Tamper Bomb will activate after {0} failed access attempts.": [
+    "tgui:interfaces/AbandonedCrate"
+  ],
+  "abandoned-crate.next-failure\u0004Anti-Tamper Bomb will activate on next failed access attempt.": [
+    "tgui:interfaces/AbandonedCrate"
+  ],
   "absorbing": [
     "tgui:AntagInfoChangeling"
   ],
@@ -40688,6 +40072,21 @@
   ],
   "adamantine": [
     "dm:labels"
+  ],
+  "admin-pda.required-fields\u0004Fill in the following lines: {0}": [
+    "tgui:interfaces/AdminPDA"
+  ],
+  "admin-pda.required-job\u0004job": [
+    "tgui:interfaces/AdminPDA"
+  ],
+  "admin-pda.required-message\u0004message text": [
+    "tgui:interfaces/AdminPDA"
+  ],
+  "admin-pda.required-name\u0004name": [
+    "tgui:interfaces/AdminPDA"
+  ],
+  "admin-pda.required-target\u0004target": [
+    "tgui:interfaces/AdminPDA"
   ],
   "akula chest": [
     "dm:labels"
@@ -40880,8 +40279,14 @@
   "borg waddle module": [
     "dm:labels"
   ],
+  "bot-announcement.cooldown\u0004Play ({0}s)": [
+    "tgui:interfaces/BotAnnouncement"
+  ],
   "box": [
     "tgui:Tutorial"
+  ],
+  "box of long balloons": [
+    "dm:labels"
   ],
   "breaking the Masquerade": [
     "tgui:AntagInfoBloodsucker"
@@ -40913,6 +40318,12 @@
   "changes the color of the current room overlay": [
     "tgui:Soulcatcher"
   ],
+  "character.delete-confirm\u0004You're about to delete {0} forever. Are you sure you want to do this?": [
+    "tgui:interfaces/PreferencesMenu/CharacterPreferences/DeleteCharacterPopup"
+  ],
+  "character.delete-countdown\u0004Delete ({0})": [
+    "tgui:interfaces/PreferencesMenu/CharacterPreferences/DeleteCharacterPopup"
+  ],
   "chemicals": [
     "tgui:AntagInfoChangeling"
   ],
@@ -40925,6 +40336,9 @@
   ],
   "citations": [
     "tgui:CrimeWatcher"
+  ],
+  "civilian-cargo.payout\u0004Payout: {0} cr": [
+    "tgui:interfaces/CivCargoHoldTerminal"
   ],
   "cobolterium": [
     "dm:labels"
@@ -41002,9 +40416,6 @@
   "cube": [
     "tgui:Tutorial"
   ],
-  "cum": [
-    "dm:labels"
-  ],
   "cup of frisky kitty": [
     "dm:labels"
   ],
@@ -41019,6 +40430,9 @@
   ],
   "darkteal": [
     "dm:labels"
+  ],
+  "deathmatch-lobby.duration\u0004{0}min": [
+    "tgui:interfaces/DeathmatchLobby"
   ],
   "debug_finder": [
     "dm:labels"
@@ -41071,6 +40485,24 @@
   "dullahan relay": [
     "dm:labels"
   ],
+  "dynamic-admin.config\u0004Config": [
+    "tgui:interfaces/DynamicAdmin"
+  ],
+  "dynamic-admin.rulesets\u0004Rulesets": [
+    "tgui:interfaces/DynamicAdmin"
+  ],
+  "dynamic-admin.status\u0004Status": [
+    "tgui:interfaces/DynamicAdmin"
+  ],
+  "dynamic-tester.heavy-midrounds\u0004HeavyMidrounds": [
+    "tgui:interfaces/DynamicTester"
+  ],
+  "dynamic-tester.light-midrounds\u0004LightMidrounds": [
+    "tgui:interfaces/DynamicTester"
+  ],
+  "dynamic-tester.roundstart\u0004Roundstart": [
+    "tgui:interfaces/DynamicTester"
+  ],
   "engineering advanced materials processor": [
     "dm:labels"
   ],
@@ -41092,6 +40524,9 @@
   "ethereal right leg": [
     "dm:labels"
   ],
+  "event-logger.zoom\u0004Zoom: {0}x": [
+    "tgui:interfaces/EventLogger/ControlBar"
+  ],
   "evolution point{0}": [
     "tgui:BorerEvolution"
   ],
@@ -41101,17 +40536,20 @@
   "exterior door": [
     "tgui:AirlockButtonController"
   ],
-  "false": [
-    "tgui:Fax"
+  "fax.hidden\u0004false": [
+    "tgui:interfaces/Fax"
   ],
-  "fashionable sheer miniskirt": [
-    "dm:labels"
-  ],
-  "femcum": [
-    "dm:labels"
+  "fax.visible\u0004true": [
+    "tgui:interfaces/Fax"
   ],
   "filters": [
     "tgui:AppearanceInfo"
+  ],
+  "fish-analyzer.inheritance\u0004Inheritance: {0}%": [
+    "tgui:interfaces/FishAnalyzer"
+  ],
+  "fishing-rod.hook\u0004Hook": [
+    "tgui:interfaces/FishingRod"
   ],
   "fly chest": [
     "dm:labels"
@@ -41546,6 +40984,9 @@
   "m.": [
     "tgui:ZubbersStoryteller"
   ],
+  "mafia.votes\u0004Votes: {0}": [
+    "tgui:interfaces/MafiaPanel"
+  ],
   "maptext": [
     "tgui:AppearanceInfo"
   ],
@@ -41557,6 +40998,9 @@
   ],
   "martial arts": [
     "tgui:AntagInfoGlitch"
+  ],
+  "mat-market.price-range\u0004This material can be bought and sold between {0} - {1} cr.": [
+    "tgui:interfaces/MatMarket"
   ],
   "material": [
     "dm:labels"
@@ -41581,9 +41025,6 @@
   ],
   "medium": [
     "tgui:PaintingAdminPanel"
-  ],
-  "messages": [
-    "tgui:RequestsConsoleHeader"
   ],
   "metal coffin": [
     "dm:labels"
@@ -41657,6 +41098,9 @@
   "never": [
     "tgui:constants"
   ],
+  "nif.power-usage\u0004{0}% ({1}% Usage)": [
+    "tgui:interfaces/NifPanel/NifStats"
+  ],
   "nil": [
     "tgui:ListMapper"
   ],
@@ -41674,11 +41118,11 @@
     "tgui:ScannerGate",
     "tgui:Soulcatcher"
   ],
+  "ntos-civilian-cargo.payout\u0004Payout: {0} cr": [
+    "tgui:interfaces/NtosCivCargoHoldTerminal"
+  ],
   "num": [
     "tgui:Tutorial"
-  ],
-  "on next failed access attempt.": [
-    "tgui:constants"
   ],
   "only.": [
     "tgui:BubberChangelog",
@@ -41798,13 +41242,25 @@
   "pod right leg": [
     "dm:labels"
   ],
+  "portagrav.cell-gravity\u0004{0}% - {1}G": [
+    "tgui:interfaces/Portagrav"
+  ],
+  "portagrav.no-cell-gravity\u0004NO CELL - {0}G": [
+    "tgui:interfaces/Portagrav"
+  ],
+  "portagrav.wire-gravity\u0004WIRE POWERED - {0}G": [
+    "tgui:interfaces/Portagrav"
+  ],
   "position = average velocity * time": [
     "tgui:Tutorial"
   ],
-  "pulsating tumor": [
-    "dm:labels"
+  "processing-console.sheet\u0004{0} sheet": [
+    "tgui:interfaces/ProcessingConsole"
   ],
-  "r.u.t.t. ring": [
+  "processing-console.sheets\u0004{0} sheets": [
+    "tgui:interfaces/ProcessingConsole"
+  ],
+  "pulsating tumor": [
     "dm:labels"
   ],
   "r4407 release. The changelog for changes up to r4407 can be seen": [
@@ -41830,6 +41286,18 @@
   "render_target": [
     "tgui:AppearanceInfo",
     "tgui:PlaneMenus"
+  ],
+  "requests.unread\u0004You have new unread messages": [
+    "tgui:interfaces/RequestsConsole/RequestsConsoleHeader"
+  ],
+  "requests.unread-extreme\u0004You have new unread EXTREME PRIORITY messages": [
+    "tgui:interfaces/RequestsConsole/RequestsConsoleHeader"
+  ],
+  "requests.unread-high\u0004You have new unread PRIORITY messages": [
+    "tgui:interfaces/RequestsConsole/RequestsConsoleHeader"
+  ],
+  "revolution.objective-example\u0004Ex: {0}": [
+    "tgui:interfaces/AntagInfoRevolution"
   ],
   "ribbon": [
     "dm:labels"
@@ -41894,9 +41362,6 @@
     "dm:labels"
   ],
   "shadowling tumor": [
-    "dm:labels"
-  ],
-  "sheer dress": [
     "dm:labels"
   ],
   "sheet": [
@@ -41989,11 +41454,17 @@
   "something": [
     "tgui:AntagInfoSpy"
   ],
+  "spellbook.loadout-author\u0004Added by {0}.": [
+    "tgui:interfaces/Spellbook/Loadouts"
+  ],
   "sphere": [
     "tgui:Tutorial"
   ],
   "spongy brain": [
     "dm:labels"
+  ],
+  "spy-uplink.refresh-countdown\u0004Time until refresh: {0}": [
+    "tgui:interfaces/SpyUplink"
   ],
   "square": [
     "dm:labels",
@@ -42149,9 +41620,6 @@
   ],
   "triangle": [
     "dm:labels"
-  ],
-  "true": [
-    "tgui:Fax"
   ],
   "tunnel fox jacket": [
     "dm:labels"
