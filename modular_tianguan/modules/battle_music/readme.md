@@ -5,21 +5,32 @@
 
 ## 用法
 
-管理面板 → **Fun / 趣味** →
+管理面板 → **Fun / 趣味** → **设置战斗BGM**
 
-| 动词 | 作用 |
+- 选单位 → 选曲目
+- 选「无（移除）」等于摘掉；已有曲目会先摘再换
+
+## 触发条件（都以“真的掉血”为准）
+
+| 来源 | 判定方式 |
 |---|---|
-| **设置战斗BGM** | 选单位 → 选曲目；选「无（移除）」等于摘掉；已有会先摘再换 |
-| **移除战斗BGM** | 直接摘掉 |
+| 空手打人 | 目标收到**本单位**的 `COMSIG_ATOM_ATTACK_HAND` → 3 分秒内真掉血才触发；帮助意图（拥抱、摇醒）不产生伤害，不会响 |
+| 拿武器打人 | 目标收到**本单位**的 `COMSIG_ATOM_ATTACKBY` → 同样等真实伤害确认 |
+| 开枪 | `COMSIG_PROJECTILE_FIRER_BEFORE_FIRE` 拿到子弹 → 监听该子弹的命中信号；朝地板开枪、子弹随后打中人也算 |
+| 投掷 | 盯住**被丢出去的物品**的 `COMSIG_MOVABLE_IMPACT_ZONE`，确认投掷者是自己 + 未格挡 + `throwforce > 0` |
+| 挨打 | 自己收到 `COMSIG_MOB_APPLY_DAMAGE` 且伤害 > 0 |
 
-## 行为
+第三方打伤你点过的目标、丢无伤害物品砸人、攻击被完全格挡，都不会触发。
 
-- **触发（自己出手）**：左键点 mob 后，给目标挂 5 秒伤害监听，真的掉血才触发；打空、被闪避、推搡不算。
-- **触发（挨打）**：拳头、武器、投掷物、子弹/弹道、动物、basic mob、异形。
-- **播放对象**：以单位为圆心的 15 格 3D 声源，音量从 100 线性降到 5；走进范围会从当前播放位置接上，走出去立刻断。
-- **停止**：最后一次战斗事件后 10 秒；死亡立刻停止。
-- **战斗模式**：`combat_mode` 开启时，收尾计时器不会停掉音乐，曲子放完自动从头再放；关闭后 10 秒停。
-- **频道**：`CHANNEL_BOSS_MUSIC`（与血矿工共用，不抢点唱机/电台频道）。
+## 听者与播放
+
+- **范围**：以单位为圆心的 15 格 3D 声源，音量从 100 线性降到 5
+- **跨层**：不同 z 层按额外 10 格计算距离（同 x/y 的另一层约为 1/3 音量），不会满音量串层
+- **衔接**：走进范围用 `sound.offset` 从当前进度接上，走出去立刻断
+- **多音源**：同一名听众只播放离他最近的 BGM 音源，两个单位范围重叠时不会叠成两首歌
+- **频道**：每个组件实例用 `SSsounds.reserve_sound_channel_for_datum(src)` 独占一个频道，qdel 时释放，不与血矿工的 Boss 音乐互踩
+- **停止**：最后一次战斗事件后 10 秒；死亡立刻停；死亡后打尸体不会重新触发
+- **战斗模式**：`combat_mode` 开启时循环并把计时器对齐到当前这一轮；关闭后 10 秒停
 
 ## 添加曲目
 
@@ -35,10 +46,10 @@
 
 ## 依赖
 
-- `/tg/` DCS 信号（`COMSIG_MOB_CLICKON`、`COMSIG_ATOM_TAKE_DAMAGE`、`COMSIG_MOB_APPLY_DAMAGE`、`COMSIG_COMBAT_MODE_TOGGLED` 等）
-- `SSsounds.get_sound_length()`、`playsound_local()`、`CHANNEL_BOSS_MUSIC`
+- `/tg/` DCS 信号（`COMSIG_MOB_CLICKON`、`COMSIG_ATOM_ATTACKBY`、`COMSIG_MOB_APPLY_DAMAGE`、`COMSIG_PROJECTILE_FIRER_BEFORE_FIRE`、`COMSIG_MOVABLE_IMPACT_ZONE`、`COMSIG_COMBAT_MODE_TOGGLED` 等）
+- `SSsounds.get_sound_length()`、`SSsounds.reserve_sound_channel_for_datum()`
 - 现代管理框架（`ADMIN_VERB` / `VERB_ARG_TYPED` / `tgui_input_list`）
 
 ## 文件
 
-- `code/battle_music.dm`：组件 `/datum/component/battle_music` + 两个管理动词
+- `code/battle_music.dm`：组件 `/datum/component/battle_music` + 管理动词「设置战斗BGM」
